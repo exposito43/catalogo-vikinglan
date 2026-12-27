@@ -1,0 +1,59 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* movil.css: ajuste a tableta y móvil de las 7 portadas; se carga después de la hoja de cada una */
+@media (max-width:900px){
+html{font-size:14.5px}
+body{font-size:14.5px}
+.nav{height:auto;min-height:3.4rem;padding:.4rem 1rem;gap:.6rem}
+.nav nav{gap:.9rem;font-size:.85rem}
+.cab{padding:.5rem 1rem;gap:.5rem}
+.marca{font-size:1.05rem}.marca img{height:2.1rem}
+.nav .marca,.lado .marca{font-size:1.05rem}
+nav>*{padding:.45rem .75rem;font-size:.85rem}
+.cab nav{gap:.15rem}
+main{padding:1rem}
+.vista{padding:0}
+h1{font-size:2rem;margin:.5rem 0 .6rem}
+h2{font-size:1.5rem}
+.sub,.intro{font-size:1rem}
+.bt{margin:1rem 0}
+.bt a,.bt button{padding:.55rem 1.2rem;font-size:.9rem;margin-right:.4rem}
+.radar{width:min(70%,14rem)}.anillo{width:min(70%,14rem)}.flota{width:min(70%,14rem)}
+.cifras,.cursos{gap:.8rem;margin-top:1rem}
+.cifras li,.cursos li,.neo{padding:1rem}
+.cursos li,.cursos .neo{font-size:1.05rem}
+.cifras b,.neo b,.glass b,li b{font-size:2rem}
+.anillo b{font-size:2.4rem}
+.glass{padding:1rem}.cards{gap:.8rem;margin:1rem 0}
+.vidrio{padding:1.1rem;border-radius:1rem}
+main:has(.vidrio){grid-template-columns:1fr;padding:0 1rem;gap:1rem}
+ul{gap:1rem}
+.rejilla{grid-template-columns:repeat(2,1fr);gap:.7rem}
+.caso{padding:.9rem .5rem;gap:.6rem}.caso h2{font-size:1rem}
+.caso button{min-width:0;width:100%;padding:.6rem .5rem;font-size:.85rem}
+.app{grid-template-columns:1fr}
+.lado{padding:.6rem .8rem;border-right:0;border-bottom:1px solid #14161a1f}
+.lado .marca{margin-bottom:.4rem}
+.lado nav{flex-direction:row;overflow-x:auto;gap:.25rem}
+.lado nav>*{padding:.4rem .7rem;white-space:nowrap}
+.mets{grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:.8rem}
+.mets b{font-size:2rem}
+.fila{grid-template-columns:1fr;gap:.8rem}
+.anillo svg{width:7rem}
+article{padding:.9rem;border-radius:1rem}
+.riel{top:4rem}.riel>*{width:2.5rem;height:2.5rem}.riel>:hover{width:8rem}
+main{padding-right:1rem}
+.riel~main,.riel+main{padding-right:3.4rem}
+footer{flex-wrap:wrap;gap:.4rem .9rem;padding:.5rem 1rem;font-size:.75rem}
+footer>span{flex:1 1 12rem}
+#contacto:popover-open{grid-template-columns:1fr}
+#contacto .perfil,.perfil{padding:1rem}
+.perfil img,#contacto .perfil img{width:6.5rem;height:6.5rem;margin-bottom:.4rem}
+.vias,#contacto .vias{padding:1rem 1.2rem}
+}
+@media (max-width:600px){
+html{font-size:13.5px}
+body{font-size:13.5px}
+.nav nav{gap:.6rem}
+h1{font-size:1.75rem}
+.rejilla{gap:.5rem}
+}
