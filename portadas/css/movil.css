@@ -4,7 +4,8 @@
 html{font-size:14.5px}
 body{font-size:14.5px}
 .nav{height:auto;min-height:3.4rem;padding:.4rem 1rem;gap:.6rem}
-.nav nav{gap:.9rem;font-size:.85rem}
+.nav{flex-wrap:wrap}
+.nav nav{flex-wrap:wrap;gap:.2rem .8rem;font-size:.85rem}
 .cab{padding:.5rem 1rem;gap:.5rem}
 .marca{font-size:1.05rem}.marca img{height:2.1rem}
 .nav .marca,.lado .marca{font-size:1.05rem}
