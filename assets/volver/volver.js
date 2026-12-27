@@ -13,4 +13,10 @@
   css.href = new URL("assets/volver/volver.css", raiz).href;
   document.head.append(css);
   document.body.append(a);
+  let t;
+  addEventListener("scroll", () => {
+    a.classList.add("oculto");
+    clearTimeout(t);
+    t = setTimeout(() => a.classList.remove("oculto"), 700);
+  }, { passive: true });
 })();

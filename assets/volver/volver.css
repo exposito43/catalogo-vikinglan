@@ -1,7 +1,8 @@
 /* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
 /* volver.css: botón flotante «Catálogo» · assets/volver/volver.js */
 .vk-volver,.vk-volver *{cursor:pointer!important}
-.vk-volver{position:fixed;left:14px;bottom:60px;z-index:2147483000;display:flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;background:#14161af0;color:#fff;font:600 13px/1 "Segoe UI",Arial,sans-serif;text-decoration:none;box-shadow:0 .3rem 1rem #0006;transition:transform .25s,background .25s}
+.vk-volver{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:.4rem;padding:.5rem .85rem;border-radius:999px;background:#14161ad9;color:#fff;font:600 12px/1 "Segoe UI",Arial,sans-serif;text-decoration:none;box-shadow:0 .3rem 1rem #0005;transition:transform .3s,opacity .3s,background .25s}
+.vk-volver.oculto{opacity:0;transform:translateY(1rem);pointer-events:none}
 .vk-volver:hover,.vk-volver:focus-visible{transform:translateY(-3px);background:#c8401a}
-.vk-volver svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:600px){.vk-volver span{display:none}.vk-volver{padding:.65rem;bottom:64px}}
+.vk-volver svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.vk-volver span{display:none}.vk-volver{left:10px;bottom:10px;padding:.5rem}}
