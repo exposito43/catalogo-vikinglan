@@ -3,18 +3,27 @@
 // B · constantes
 const VENCE = "2027-06-27";
 const ICONOS = ["#v-avion", "#v-heli", "#v-kayak", "#v-hiker"];
-const PARADAS = { rw: [610, 1280, 1650, 2290, 2650], rn: [590, 1330, 1930, 2460, 2630] };
+const PARADAS = { rw: [610, 1280, 1650, 2290, 2650], rn: [590, 1330, 1760, 2200, 2590] };
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let actual = 0, corriendo = false;
 // A · licencia VikingLAN: días que quedan hasta VENCE
 const diasLicencia = () => Math.ceil((Date.parse(VENCE) - Date.now()) / 864e5);
 // D · funciones
+let reloj = 0;
+const cerrar = () => document.querySelectorAll(".et").forEach((a) => {
+  a.querySelectorAll(".chips button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+  a.querySelector(".det").textContent = "Toca una opción.";
+});
 const pulsar = (e) => {
   const b = e.target.closest(".chips button");
-  if (!b) return;
+  const abre = b && b.getAttribute("aria-pressed") !== "true";
+  clearTimeout(reloj);
+  cerrar();
+  if (!abre) return;
   const art = b.closest(".et");
-  art.querySelectorAll(".chips button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  b.setAttribute("aria-pressed", "true");
   art.querySelector(".det").textContent = art.dataset[b.dataset.k];
+  reloj = setTimeout(cerrar, 8000);
 };
 const medir = () => {
   const estrecho = matchMedia("(max-width: 899px)").matches;
@@ -49,21 +58,23 @@ const mover = () => {
 const arrancar = () => { if (!corriendo) { corriendo = true; requestAnimationFrame(mover); } };
 // E · condiciones: licencia vencida bloquea la página; vigente muestra el contador
 const dias = diasLicencia();
-const lic = document.querySelector(".lic");
+const lics = document.querySelectorAll(".lic");
+const rotular = (t) => lics.forEach((e) => { e.textContent = t; });
 if (dias > 0) {
-  lic.textContent = `Licencia: ${dias} ${dias === 1 ? "día" : "días"}`;
+  rotular(`Licencia: ${dias} ${dias === 1 ? "día" : "días"}`);
   // C · inicialización
   document.addEventListener("click", pulsar);
   addEventListener("scroll", arrancar, { passive: true });
   addEventListener("resize", arrancar);
   arrancar();
 } else {
-  lic.textContent = "Licencia vencida";
+  rotular("Licencia vencida");
   document.body.classList.add("vencida");
 }
 // F · cierre: quita los oyentes al salir
 addEventListener("pagehide", () => {
   document.removeEventListener("click", pulsar);
+  clearTimeout(reloj);
   removeEventListener("scroll", arrancar);
   removeEventListener("resize", arrancar);
 });
