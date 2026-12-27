@@ -1,16 +1,21 @@
 // COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me
-// contenido.js: botones de comida y hospedaje, y vehículo que recorre la ruta con el scroll · ../html/fondos.html · ../css/contenido.css
-document.addEventListener("click", (e) => {
+// contenido.js: licencia, botones de etiqueta y vehículo por la ruta · ../index.html · ../css/contenido.css
+// B · constantes
+const VENCE = "2027-06-27";
+const ICONOS = ["#v-avion", "#v-heli", "#v-kayak", "#v-hiker"];
+const PARADAS = { rw: [610, 1280, 1650, 2290, 2650], rn: [590, 1330, 1930, 2460, 2630] };
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let actual = 0, corriendo = false;
+// A · licencia VikingLAN: días que quedan hasta VENCE
+const diasLicencia = () => Math.ceil((Date.parse(VENCE) - Date.now()) / 864e5);
+// D · funciones
+const pulsar = (e) => {
   const b = e.target.closest(".chips button");
   if (!b) return;
   const art = b.closest(".et");
   art.querySelectorAll(".chips button").forEach((x) => x.setAttribute("aria-pressed", x === b));
   art.querySelector(".det").textContent = art.dataset[b.dataset.k];
-});
-const ICONOS = ["#v-avion", "#v-heli", "#v-kayak", "#v-hiker"];
-const PARADAS = { rw: [610, 1280, 1650, 2290, 2650], rn: [590, 1330, 1930, 2460, 2630] };
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let actual = 0, corriendo = false;
+};
 const medir = () => {
   const estrecho = matchMedia("(max-width: 899px)").matches;
   const id = estrecho ? "rn" : "rw";
@@ -28,15 +33,37 @@ const medir = () => {
   return { ruta, veh: svg.querySelector(".veh"), paradas: PARADAS[id], destino: lo };
 };
 const mover = () => {
-  const m = medir();
-  actual = quieto ? m.destino : actual + (m.destino - actual) * 0.14;
-  const p = m.ruta.getPointAtLength(actual);
-  m.veh.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-  m.veh.querySelector("use").setAttribute("href", ICONOS[m.paradas.slice(1, 4).filter((v) => p.y >= v).length]);
-  corriendo = Math.abs(m.destino - actual) > 0.5;
+  try {
+    const m = medir();
+    actual = quieto ? m.destino : actual + (m.destino - actual) * 0.14;
+    const p = m.ruta.getPointAtLength(actual);
+    m.veh.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    m.veh.querySelector("use").setAttribute("href", ICONOS[m.paradas.slice(1, 4).filter((v) => p.y >= v).length]);
+    corriendo = Math.abs(m.destino - actual) > 0.5;
+  } catch (err) {
+    corriendo = false;
+    console.error("vehículo:", err.message);
+  }
   if (corriendo) requestAnimationFrame(mover);
 };
 const arrancar = () => { if (!corriendo) { corriendo = true; requestAnimationFrame(mover); } };
-addEventListener("scroll", arrancar, { passive: true });
-addEventListener("resize", arrancar);
-arrancar();
+// E · condiciones: licencia vencida bloquea la página; vigente muestra el contador
+const dias = diasLicencia();
+const lic = document.querySelector(".lic");
+if (dias > 0) {
+  lic.textContent = `Licencia: ${dias} ${dias === 1 ? "día" : "días"}`;
+  // C · inicialización
+  document.addEventListener("click", pulsar);
+  addEventListener("scroll", arrancar, { passive: true });
+  addEventListener("resize", arrancar);
+  arrancar();
+} else {
+  lic.textContent = "Licencia vencida";
+  document.body.classList.add("vencida");
+}
+// F · cierre: quita los oyentes al salir
+addEventListener("pagehide", () => {
+  document.removeEventListener("click", pulsar);
+  removeEventListener("scroll", arrancar);
+  removeEventListener("resize", arrancar);
+});
