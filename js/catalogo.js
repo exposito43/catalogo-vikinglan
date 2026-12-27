@@ -1,6 +1,7 @@
 // COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me
 // catalogo.js: categorías, vistas previas y tarjeta de contacto · ../css/catalogo.css · ../index.html · ../html/cronograma.html
 const CATEGORIAS = [
+  ["Web insignia", [["caminos-que-se-sienten", "Caminos que se sienten", "Rutas guiadas por lagos y montañas", "Ruta que se recorre al bajar · vehículo animado · fondo continuo"]]],
   ["Naturaleza y aventura", [["lago-sereno", "Lago Sereno", "Campismo y pesca", "Puntero propio · cortina · sonido"], ["rastro-salvaje", "Rastro Salvaje", "Safaris y expediciones", "Puntero propio · cortina · sonido"], ["rumbo-verde", "Rumbo Verde", "Viajes y naturaleza", "Puntero de brújula · cortina · sonido"], ["bosque-vivo", "Bosque Vivo", "Reservas naturales y rutas", "Anillo suave · franjas · madera"]]],
   ["Mar, aprendizaje y deporte", [["puerto-vela", "Puerto Vela", "Compra y venta de botes", "Puntero propio · cortina · sonido"], ["abisal", "Abisal", "Escuela de buceo", "Burbuja de cristal · olas · burbuja"], ["jaque", "Jaque", "Aprende ajedrez", "Flecha fina · portal circular · campanilla"]]],
   ["Hogar, diseño y plantas", [["nordico", "Nórdico", "Muebles de diseño", "Punto y anillo · corte curvo · sonido suave"], ["hoja-y-casa", "Hoja y Casa", "Plantas de interior", "Disco de cristal · iris · campanilla"], ["ceramica-coral", "Cerámica Coral", "Jarrones y decoración", "Punto coral · dos paneles · cerámica"]]],
@@ -25,7 +26,7 @@ const tarjeta = (rej, href, clase, titulo, abrir) => {
   }, abrir];
 };
 CATEGORIAS.forEach(([titulo, sitios], n) => {
-  const rej = seccion(n === 0 ? "sitios" : "", titulo, `${sitios.length} sitios completos`);
+  const rej = seccion(n === 0 ? "sitios" : "", titulo, sitios.length > 1 ? `${sitios.length} sitios completos` : "La web destacada del catálogo");
   for (const [dir, nombre, tema, efectos] of sitios) {
     const [a, cuerpo] = tarjeta(rej, `sitios/${dir}/index.html`, "tarj", nombre);
     crear(crear(a, "div", { className: "vista" }), "iframe", { src: `sitios/${dir}/index.html`, loading: "lazy", tabIndex: -1, title: `Vista previa de ${nombre}` });

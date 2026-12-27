@@ -1,0 +1,25 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* fondo.css: dibujo único, ventana con marco visible tras las fotos y bordes difuminados · ../index.html */
+* { margin: 0; box-sizing: border-box; }
+body { background: #fff; }
+.pagina { position: relative; width: 100%; aspect-ratio: 1440 / 3000; overflow: hidden; background: #fff; }
+.fondo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.comun { position: absolute; }
+.est { display: none; }
+.lav { filter: grayscale(1) brightness(1.7) contrast(.35); opacity: .38; }
+.linea { fill: none; stroke-width: 1.6; stroke-dasharray: 3 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.marco { fill: none; stroke: #6f747c; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.parada { fill: #d8343a; }
+.pie { fill: #0b0b0d; }
+.parada.meta { stroke: #fff; stroke-width: 3; }
+.onda { fill: none; stroke: #d8343a; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: onda 2.6s ease-out infinite; }
+.onda.r2 { animation-delay: 1.3s; }
+.disco { fill: #fff; stroke: #d8343a; stroke-width: 4; }
+.veh { pointer-events: none; }
+.veh use { animation: flota 1.1s ease-in-out infinite alternate; }
+.rotor { animation: rotor .12s linear infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes flota { to { translate: 0 -2px; } }
+@keyframes onda { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+@keyframes rotor { to { transform: scaleX(.25); } }
+@media (prefers-reduced-motion: reduce) { .onda, .rotor, .veh use { animation: none; } }
+@media (max-width: 899px) { .pagina { aspect-ratio: 720 / 3000; } .anc { display: none; } .est { display: block; } }
