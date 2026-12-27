@@ -29,7 +29,7 @@ CATEGORIAS.forEach(([titulo, sitios], n) => {
   const rej = seccion(["destacados", "sitios"][n] || "", titulo, sitios.length > 1 ? `${sitios.length} sitios completos` : "La web insignia del reto, en primera plana");
   for (const [dir, nombre, tema, efectos] of sitios) {
     const [a, cuerpo] = tarjeta(rej, `sitios/${dir}/index.html`, "tarj", nombre);
-    crear(crear(a, "div", { className: "vista" }), "iframe", { src: `sitios/${dir}/index.html`, loading: "lazy", tabIndex: -1, title: `Vista previa de ${nombre}` });
+    crear(crear(a, "div", { className: "vista" }), "img", { src: `assets/vistas/${dir}.webp`, alt: `Vista previa de ${nombre}`, width: 800, height: 500, loading: "lazy", decoding: "async" });
     const c = cuerpo();
     crear(c, "p", {}, tema);
     crear(c, "small", {}, efectos);
@@ -40,7 +40,7 @@ const miniaturas = (id, titulo, nota, letra, destino, nombres, abrir) => {
   const rej = seccion(id, titulo, nota);
   nombres.forEach((nombre, i) => {
     const [a, cuerpo] = tarjeta(rej, destino(i, nombre), "tarj mini", nombre);
-    crear(a, "img", { src: `assets/miniaturas/${letra}${i + 1}.png`, alt: nombre, loading: "lazy" });
+    crear(a, "img", { src: `assets/miniaturas/${letra}${i + 1}.webp`, alt: nombre, width: 420, height: 560, loading: "lazy", decoding: "async" });
     crear(cuerpo(), "span", { className: "abrir" }, abrir);
   });
 };
@@ -49,20 +49,15 @@ miniaturas("menus", "Menús y botones", "Doce maneras de elegir una opción", "m
 const rejC = seccion("componentes", "Componentes", "Piezas sueltas para elegir por código: menús M1–M8, números N1–N8 y extras X1–X6");
 for (const [ancla, nombre, nota] of COMPONENTES) {
   const [a, cuerpo] = tarjeta(rejC, `html/componentes.html#${ancla}`, "tarj", nombre);
-  crear(crear(a, "div", { className: "vista" }), "iframe", { src: `html/componentes.html#${ancla}`, loading: "lazy", tabIndex: -1, title: `Vista previa de ${nombre}` });
+  crear(crear(a, "div", { className: "vista" }), "img", { src: `assets/vistas/${ancla}.webp`, alt: `Vista previa de ${nombre}`, width: 800, height: 500, loading: "lazy", decoding: "async" });
   const c = cuerpo();
   crear(c, "p", {}, nota);
   crear(c, "span", { className: "abrir" }, "Abrir →");
 }
 miniaturas("portadas", "Portadas", "Menú, tarjeta de contacto, puntero y efectos propios", "p", (i) => `portadas/html/${PORTADAS[i][0]}.html`, PORTADAS.map((p) => p[1]), "Abrir →");
-const escalar = () => document.querySelectorAll(".vista").forEach((v) => {
-  v.querySelector("iframe").style.transform = `scale(${v.clientWidth / 1280})`;
-});
-new ResizeObserver(escalar).observe(document.getElementById("cat"));
-escalar();
 document.body.insertAdjacentHTML("beforeend", `<div id="contacto" popover>
-<div class="perfil"><img src="assets/foto.png" alt="Yulieser Expósito Herrera"><strong>Yulieser Expósito Herrera</strong><span>Páginas web · Sistemas a medida · Diseño y mantenimiento</span></div>
-<div class="vias"><div class="marca"><img src="assets/barco.png" alt=""><span>viking<b>LAN</b></span></div>
+<div class="perfil"><img src="assets/foto.png" alt="Yulieser Expósito Herrera" width="400" height="400" loading="lazy" decoding="async"><strong>Yulieser Expósito Herrera</strong><span>Páginas web · Sistemas a medida · Diseño y mantenimiento</span></div>
+<div class="vias"><div class="marca"><img src="assets/barco.png" alt="" width="42" height="45" loading="lazy" decoding="async"><span>viking<b>LAN</b></span></div>
 <a href="mailto:yeh.es43@proton.me"><b>Correo</b>yeh.es43@proton.me</a>
 <a href="tel:+34663676331"><b>Teléfono</b>663 676 331</a>
 <a href="https://www.linkedin.com/in/yulieser-exposito" rel="noopener noreferrer"><b>LinkedIn</b>linkedin.com/in/yulieser-exposito</a>

@@ -23,7 +23,7 @@ h1 em{color:var(--acento);font-style:normal}
 .tarj{display:flex;flex-direction:column;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 .4rem 1.4rem #14161a1f;transition:transform .35s var(--el),box-shadow .35s}
 .tarj:hover{transform:translateY(-.4rem);box-shadow:0 1rem 2.4rem #14161a38}
 .vista{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e5da}
-.vista iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.vista img{display:block;width:100%;height:100%;object-fit:cover}
 .tarj .cuerpo{padding:1rem 1.2rem 1.2rem}
 .tarj h2{font-size:1.35rem}.tarj p{color:var(--suave);font-size:.9rem;margin:.15rem 0 .7rem}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem}

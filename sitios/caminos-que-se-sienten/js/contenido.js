@@ -3,7 +3,7 @@
 // B · constantes
 const VENCE = "2027-06-27";
 const ICONOS = ["#v-avion", "#v-heli", "#v-kayak", "#v-hiker"];
-const PARADAS = { rw: [610, 1280, 1650, 2290, 2650], rn: [590, 1330, 1760, 2200, 2590] };
+const PARADAS = { rw: [610, 1280, 1650, 2290, 2560], rn: [590, 1330, 1760, 2200, 2590] };
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let actual = 0, corriendo = false;
 // A · licencia VikingLAN: días que quedan hasta VENCE
