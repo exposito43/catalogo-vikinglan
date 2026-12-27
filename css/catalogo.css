@@ -19,6 +19,8 @@ h1 em{color:var(--acento);font-style:normal}
 .datos{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
 .datos a,.datos span{padding:.4rem 1.1rem;border:1px solid #14161a1f;border-radius:999px;background:#fff;font-size:.88rem}
 .datos a{font-weight:600;transition:background .25s,color .25s,transform .25s}.datos a:hover,.datos a:focus-visible{background:var(--tinta);color:#fff;transform:translateY(-2px)}.datos span{background:none;border-style:dashed;color:var(--suave)}
+header{container-type:inline-size}.datos .ic{display:none}
+@container (max-width:60rem){.datos{gap:.5rem;flex-wrap:nowrap}header .datos a,header .datos .sinlib{display:grid;place-items:center;flex:0 1 2.7rem;aspect-ratio:1;padding:0;border-radius:50%}.datos .ic{display:block}.datos small{display:none}}
 .rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.6rem;padding-bottom:3.4rem}
 .tarj{display:flex;flex-direction:column;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 .4rem 1.4rem #14161a1f;transition:transform .35s var(--el),box-shadow .35s}
 .tarj:hover{transform:translateY(-.4rem);box-shadow:0 1rem 2.4rem #14161a38}
