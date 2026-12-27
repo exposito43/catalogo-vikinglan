@@ -1,0 +1,48 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* catalogo.css: página principal con vistas de los 12 sitios y tarjeta de contacto · ../index.html · ../js/catalogo.js */
+:root{--tinta:#14161a;--suave:#5d636d;--acento:#c8401c;--fondo:#f4f1ea;--el:cubic-bezier(.34,1.4,.64,1)}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(16px,1.05vw,28px)}
+body{background:var(--fondo);color:var(--tinta);font:1rem/1.55 "Segoe UI Variable Display","Segoe UI",Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;font:inherit;border:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acento);outline-offset:.25rem}
+img{display:block;max-width:100%}
+header,main,footer{width:min(76rem,100% - 3rem);margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 0}
+.marca{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem}.marca img{height:2.8rem;width:auto}.marca b{color:var(--acento);margin-left:-.5rem}
+.nav button{padding:.4rem 1.2rem;border:1px solid var(--tinta);border-radius:999px;font-weight:600;transition:background .25s,color .25s}
+.nav button:hover{background:var(--tinta);color:#fff}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin-top:1rem}
+h1 em{color:var(--acento);font-style:normal}
+.intro{max-width:38rem;margin:1rem 0 1.6rem;color:var(--suave);font-size:1.1rem}
+.datos{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.datos span{padding:.4rem 1.1rem;border:1px solid #14161a1f;border-radius:999px;background:#fff;font-size:.88rem}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.6rem;padding-bottom:3.4rem}
+.tarj{display:flex;flex-direction:column;border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 .4rem 1.4rem #14161a1f;transition:transform .35s var(--el),box-shadow .35s}
+.tarj:hover{transform:translateY(-.4rem);box-shadow:0 1rem 2.4rem #14161a38}
+.vista{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9e5da}
+.vista iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.tarj .cuerpo{padding:1rem 1.2rem 1.2rem}
+.tarj h2{font-size:1.35rem}.tarj p{color:var(--suave);font-size:.9rem;margin:.15rem 0 .7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips span{padding:.15rem .7rem;border-radius:999px;background:#f1eee6;font-size:.76rem}
+.abrir{display:inline-block;margin-top:.9rem;color:var(--acento);font-weight:700;font-size:.9rem;transition:translate .3s var(--el)}.tarj:hover .abrir{translate:.4rem 0}
+.pie{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;padding:1rem max(1.5rem,calc((100% - 76rem)/2));background:#14161a;color:#fff;font-size:.82rem}
+.pie .marca{font-size:1rem}.pie .marca img{height:1.9rem}.pie>span{flex:1}
+.pie button{border:1px solid currentColor;border-radius:999px;padding:.2rem .9rem}
+#contacto{width:min(45rem,100% - 2rem);margin:auto;padding:0;border:0;border-radius:1.4rem;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 1.9rem 5rem #0009}
+#contacto:popover-open{display:grid;grid-template-columns:15.6rem 1fr}
+#contacto::backdrop{background:#14161ab3}
+#contacto .perfil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1.9rem 1.25rem;background:#0f3d2e;color:#fff;text-align:center}
+#contacto .perfil img{width:10.6rem;height:10.6rem;margin-bottom:.75rem;border:.25rem solid var(--fondo);border-radius:50%;object-fit:cover}
+#contacto .perfil strong{font:400 1.45rem/1.2 Georgia,serif}#contacto .perfil span{font-size:.9rem;opacity:.85}
+#contacto .vias{position:relative;isolation:isolate;padding:1.6rem 1.75rem}
+#contacto .vias::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../assets/barco.png) no-repeat 112% 60%/82%;opacity:.11}
+#contacto .vias .marca{margin-bottom:.5rem;font-size:1.5rem}
+#contacto .vias>a{display:block;padding:.7rem 0;border-bottom:1px solid #14161a1f;overflow-wrap:anywhere;transition:color .3s,translate .3s var(--el)}
+#contacto .vias>a:hover{color:var(--acento);translate:.4rem 0}
+#contacto .vias>a b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+#contacto .cerrar{display:block;margin:1.1rem 0 0 auto;color:var(--suave)}
+@media (max-width:800px){#contacto:popover-open{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tarj,.abrir{transition:none}}

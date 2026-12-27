@@ -1,0 +1,4 @@
+DataUser/
+.env
+node_modules/
+dist/
