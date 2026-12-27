@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me -->
+<!-- componentes.html: menús, números y extras para elegir por código · ../css/componentes.css · ../js/componentes.js · ../css/plantilla-base.css -->
+<html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Componentes · vikingLAN</title>
+<link rel="stylesheet" href="../css/plantilla-base.css"><link rel="stylesheet" href="../css/plantilla-componentes.css"><link rel="stylesheet" href="../css/componentes.css"></head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-gr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-ms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-us" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+</defs></svg>
+<header class="cab"><div class="contenedor"><small>Catálogo para elegir · efectos propios en SVG y CSS</small><h1>Dime el código</h1>
+<p>Cada pieza tiene un código: <b>M</b> menús (horizontal y vertical), <b>N</b> números, <b>X</b> efectos extra. Dime, por ejemplo, «M3 vertical, N5 y X2».</p>
+<button class="boton claro" id="sonido" type="button" aria-pressed="true">Sonido de toque: sí</button></div>
+<nav class="indice contenedor" aria-label="Índice"><a href="#menus">Menús M1–M8</a><a href="#numeros">Números N1–N8</a><a href="#extras">Extras X1–X6</a></nav></header>
+
+<main class="contenedor">
+<section class="bloque" id="menus"><h2>Menús y pestañas de vidrio</h2><div class="rejilla-m" id="rm"></div></section>
+
+<section class="bloque" id="numeros"><h2>Números</h2><div class="rejilla-n">
+<article class="n n1"><h3>N1 · Contador clásico</h3><div><b class="num" data-n="88">0</b><span>%</span></div><small>cuenta al verse</small></article>
+<article class="n n2"><h3>N2 · Dígitos que giran</h3><div><b class="odo" data-n="2026" aria-label="2026"></b></div><small>odómetro</small></article>
+<article class="n n3"><h3>N3 · Editorial</h3><div><b class="num" data-n="88">0</b><sup>%</sup></div><i class="barra-n"></i><small>cifra grande y barra</small></article>
+<article class="n n4"><h3>N4 · Pantalla LED</h3><div><b class="num" data-n="24">0</b><span>h</span></div><small>monoespaciado con brillo</small></article>
+<article class="n n5"><h3>N5 · Tarjetas de dígito</h3><div><b class="odo tarjeta" data-n="1989" aria-label="1989"></b></div><small>cada dígito en su tarjeta</small></article>
+<article class="n n6"><h3>N6 · Lista con barras</h3><ul><li><span>Insignias</span><b class="num" data-n="24">0</b><i class="barra-n p8"></i></li><li><span>Publicadas</span><b class="num" data-n="21">0</b><i class="barra-n p7"></i></li><li><span>Cursos</span><b class="num" data-n="6">0</b><i class="barra-n p2"></i></li></ul></article>
+<article class="n n7"><h3>N7 · Pegatina</h3><div class="peg"><b class="num" data-n="12">0</b><span>sitios</span></div><small>rebota al aparecer</small></article>
+<article class="n n8"><h3>N8 · Sube desde abajo</h3><div class="sube"><b class="num" data-n="31">0</b><span>días</span></div><small>entra deslizando</small></article>
+</div></section>
+
+<section class="bloque" id="extras"><h2>Efectos extra futuristas</h2><div class="rejilla-n">
+<article class="x"><h3>X1 · Botón con barrido de luz</h3><button class="x1" type="button"><span>Entrar</span></button></article>
+<article class="x"><h3>X2 · Tarjeta con brillo que sigue</h3><div class="x2"><i class="glow"></i><b>Brillo</b><span>mueve el cursor</span></div></article>
+<article class="x"><h3>X3 · Tarjeta que se inclina</h3><div class="x3"><b>Inclinación</b><span>sigue el puntero</span></div></article>
+<article class="x"><h3>X4 · Interruptor de vidrio</h3><button class="x4" type="button" role="switch" aria-checked="false" aria-label="Interruptor"><i></i></button></article>
+<article class="x"><h3>X5 · Campo con etiqueta flotante</h3><div class="x5"><input id="c5" placeholder=" " autocomplete="off"><label for="c5">Usuario</label></div></article>
+<article class="x"><h3>X6 · Pegatinas</h3><div class="x6"><span>Nuevo</span><span>Oferta</span><span>Top</span><span>Eco</span></div></article>
+</div></section>
+<footer class="pie">© 2026 VikingLAN · Yulieser Expósito Herrera · 663 676 331 · yeh.es43@proton.me</footer>
+</main>
+<script src="../js/componentes.js"></script><script src="../assets/volver/volver.js"></script>
+</body></html>

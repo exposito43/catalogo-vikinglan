@@ -9,6 +9,7 @@ const CATEGORIAS = [
 const ACCESOS = ["Gotas sobre una ola", "Línea de metro", "Tambor de palabras", "Circuito", "Interruptores", "Libreta", "Rosquilla", "Consola", "Panal", "Cartas", "Riel derecho", "Cubo"];
 const MENUS = ["Azul hielo", "Amatista y rosa", "Coral", "Lima neón", "Menta y naranja", "Cuaderno", "Rueda", "Abanico", "Panal", "Cartas", "Riel derecho", "Mosaico"];
 const PORTADAS = [["botanico", "Sistemas que crecen con calma"], ["panel", "Panel crema"], ["cascada", "Paisaje nocturno"], ["lima", "Lima neón"], ["menta", "Menta y naranja"], ["riel", "Riel derecho"], ["efectos", "Laboratorio de botones"]];
+const COMPONENTES = [["menus", "Menús de vidrio", "Ocho estilos, cada uno en horizontal y en vertical"], ["numeros", "Números", "Contadores, dígitos que giran y pegatinas"], ["extras", "Efectos extra", "Brillo, inclinación, interruptor y etiqueta flotante"]];
 const crear = (padre, etiqueta, atributos = {}, texto = "") => Object.assign(padre.appendChild(Object.assign(document.createElement(etiqueta), atributos)), texto ? { textContent: texto } : {});
 const seccion = (id, titulo, nota) => {
   const s = crear(document.getElementById("cat"), "section", id ? { id } : {});
@@ -44,6 +45,14 @@ const miniaturas = (id, titulo, nota, letra, destino, nombres, abrir) => {
 };
 miniaturas("accesos", "Accesos", "Cada uno reacciona distinto a la clave mala y a la buena · clave de muestra 1234", "a", (i) => `html/accesos.html#${i + 1}`, ACCESOS, "Probar →");
 miniaturas("menus", "Menús y botones", "Doce maneras de elegir una opción", "m", (i) => `html/menus.html#${i + 1}`, MENUS, "Probar →");
+const rejC = seccion("componentes", "Componentes", "Piezas sueltas para elegir por código: menús M1–M8, números N1–N8 y extras X1–X6");
+for (const [ancla, nombre, nota] of COMPONENTES) {
+  const [a, cuerpo] = tarjeta(rejC, `html/componentes.html#${ancla}`, "tarj", nombre);
+  crear(crear(a, "div", { className: "vista" }), "iframe", { src: `html/componentes.html#${ancla}`, loading: "lazy", tabIndex: -1, title: `Vista previa de ${nombre}` });
+  const c = cuerpo();
+  crear(c, "p", {}, nota);
+  crear(c, "span", { className: "abrir" }, "Abrir →");
+}
 miniaturas("portadas", "Portadas", "Menú, tarjeta de contacto, puntero y efectos propios", "p", (i) => `portadas/html/${PORTADAS[i][0]}.html`, PORTADAS.map((p) => p[1]), "Abrir →");
 const escalar = () => document.querySelectorAll(".vista").forEach((v) => {
   v.querySelector("iframe").style.transform = `scale(${v.clientWidth / 1280})`;

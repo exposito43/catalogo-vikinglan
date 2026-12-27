@@ -1,0 +1,36 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* base.css: escala fluida 360→1920 px · componentes.css · ../html/ejemplo.html · ../medidas.md */
+:root {
+  --c60: #f7f4ee; --c30: #0f3d2e; --c10: #c8401c; --tinta: #14161a; --suave: #5b6068;
+
+  /* texto: f(min,max) = min + (max-min)·(100vw-360px)/1560 */
+  --f-s: clamp(12px, calc(12px + 2 * (100vw - 360px) / 1560), 14px);
+  --f-0: clamp(14px, calc(14px + 4 * (100vw - 360px) / 1560), 18px);
+  --f-1: clamp(16px, calc(16px + 6 * (100vw - 360px) / 1560), 22px);
+  --f-2: clamp(20px, calc(20px + 12 * (100vw - 360px) / 1560), 32px);
+  --f-3: clamp(26px, calc(26px + 22 * (100vw - 360px) / 1560), 48px);
+  --f-4: clamp(34px, calc(34px + 38 * (100vw - 360px) / 1560), 72px);
+
+  /* espacios, radio, icono y alto táctil */
+  --e-1: clamp(4px, calc(4px + 2 * (100vw - 360px) / 1560), 6px);
+  --e-2: clamp(8px, calc(8px + 4 * (100vw - 360px) / 1560), 12px);
+  --e-3: clamp(12px, calc(12px + 8 * (100vw - 360px) / 1560), 20px);
+  --e-4: clamp(16px, calc(16px + 16 * (100vw - 360px) / 1560), 32px);
+  --e-5: clamp(24px, calc(24px + 32 * (100vw - 360px) / 1560), 56px);
+  --radio: clamp(12px, calc(12px + 8 * (100vw - 360px) / 1560), 20px);
+  --icono: clamp(20px, calc(20px + 8 * (100vw - 360px) / 1560), 28px);
+  --tacto: clamp(44px, calc(44px + 4 * (100vw - 360px) / 1560), 48px);
+  --margen: clamp(16px, calc(16px + 48 * (100vw - 360px) / 1560), 64px);
+  --ancho: 1200px;
+  --banner: clamp(260px, 52svh, 640px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--c60); color: var(--tinta); font: 400 var(--f-0)/1.5 "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { margin: 0 0 var(--e-2); font-family: Georgia, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: var(--f-4); } h2 { font-size: var(--f-3); } h3 { font-size: var(--f-2); }
+p { margin: 0 0 var(--e-3); max-width: 62ch; color: var(--suave); text-wrap: pretty; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+img { object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

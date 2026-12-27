@@ -1,0 +1,48 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* componentes.css: portada, menús, botones, rejilla y acceso · base.css · ../html/ejemplo.html */
+.contenedor { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
+.seccion { padding-block: var(--e-5); }
+
+/* botones: alto táctil, una sola fila de igual ancho */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--tacto); padding: 0 var(--e-4); border: 2px solid var(--c30); border-radius: 999px; background: var(--c30); color: #fff; font: 600 var(--f-0)/1 inherit; text-decoration: none; cursor: pointer; transition: transform .3s, background .25s; }
+.boton:hover { transform: translateY(-2px); background: var(--c10); border-color: var(--c10); }
+.boton.claro { background: transparent; color: var(--c30); }
+.boton.claro:hover { color: #fff; }
+.fila-botones { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e-2); max-width: 32rem; }
+.fila-botones .boton { padding-inline: var(--e-2); font-size: var(--f-s); white-space: nowrap; }
+
+/* portada: foto arriba y cuadro debajo en móvil; cuadro sobre la foto desde 700 px */
+.banner { position: relative; display: grid; }
+.banner .foto { height: var(--banner); background: linear-gradient(135deg, var(--c30), var(--c10)); }
+.banner .foto img { width: 100%; height: 100%; }
+.banner .cuadro { position: relative; z-index: 1; padding: var(--e-4); background: var(--c60); border-radius: var(--radio); margin: calc(-1 * var(--e-5)) var(--e-3) 0; box-shadow: 0 .5rem 2rem #0002; }
+@media (min-width: 700px) {
+  .banner .cuadro { position: absolute; left: var(--margen); bottom: var(--e-5); width: min(32rem, 60%); margin: 0; }
+}
+
+/* menú: barra inferior de iconos hasta 899 px, barra superior desde 900 px */
+.menu { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: space-around; padding: var(--e-1) var(--e-2); background: var(--c30); }
+.menu a { display: grid; justify-items: center; gap: 2px; flex: 1; min-width: var(--tacto); min-height: var(--tacto); padding: var(--e-1); color: #fff; font-size: var(--f-s); text-decoration: none; border-radius: var(--e-3); }
+.menu a[aria-current] { background: var(--c10); }
+.menu svg { width: var(--icono); height: var(--icono); fill: none; stroke: currentColor; stroke-width: 2; }
+body.con-menu { padding-bottom: calc(var(--tacto) + 2 * var(--e-2)); }
+@media (min-width: 900px) {
+  .menu { position: sticky; inset: 0 0 auto; justify-content: flex-start; gap: var(--e-2); padding: var(--e-2) var(--margen); }
+  .menu a { flex: 0 0 auto; display: flex; gap: var(--e-2); padding-inline: var(--e-3); }
+  body.con-menu { padding-bottom: 0; }
+}
+
+/* rejilla: 1 a 4 columnas según el ancho disponible */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-4); }
+.tarjeta { overflow: hidden; border: 1px solid #14161a1f; border-radius: var(--radio); background: #fff; }
+.tarjeta .foto { aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--c30), var(--c10)); }
+.tarjeta .foto img { width: 100%; height: 100%; }
+.tarjeta > div:last-child { padding: var(--e-3); }
+.tarjeta h3 { font-size: var(--f-1); }
+
+/* acceso: tarjeta que se adapta al ancho, campos de alto táctil */
+.acceso { width: min(100%, 26rem); margin-inline: auto; padding: var(--e-4); border-radius: var(--radio); background: var(--c30); color: #fff; display: grid; gap: var(--e-3); }
+.acceso h2 { font-size: var(--f-2); text-align: center; margin: 0; }
+.acceso input { width: 100%; min-height: var(--tacto); padding: 0 var(--e-3); border: 1px solid #fff5; border-radius: var(--e-3); background: #ffffff1a; color: #fff; font: inherit; }
+.acceso input::placeholder { color: #fffa; }
+.acceso .boton { width: 100%; background: var(--c10); border-color: var(--c10); }
