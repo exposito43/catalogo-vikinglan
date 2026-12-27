@@ -1,0 +1,93 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* efectos.html · efectos.js · color 60·30·10: crema, verde abeto, rojo tomate */
+:root{--bg:#f4f1ea;--v:#0f3d2e;--ac:#c8401c;--tinta:#14161a;--suave:#5d636d;--el:cubic-bezier(.34,1.4,.64,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tinta);font:16px/1.5 "Segoe UI Variable Display","Segoe UI",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a,button{color:inherit;text-decoration:none;font:inherit;border:0;background:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--tinta);transition:scale .4s var(--el)}
+.marca:hover{scale:1.05}.marca img{height:44px}.marca b{color:var(--ac)}
+.nav{height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 48px}
+.nav nav{display:flex;gap:28px;font-size:15px;color:var(--suave)}
+.nav nav>*{cursor:pointer;transition:color .3s}.nav nav>:hover{color:var(--ac)}
+main{flex:1;width:100%;padding:16px clamp(24px,6vw,150px) 56px}
+h1{font:400 clamp(40px,3.4vw,96px)/1.1 Georgia,serif;color:var(--v);letter-spacing:-.02em}
+.intro{max-width:620px;margin:10px 0 32px;color:var(--suave);font-size:18px}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.caso{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 16px;background:rgba(255,255,255,.7);border:1px solid #14161a1f;border-radius:18px;box-shadow:0 6px 20px rgba(15,61,46,.08)}
+.caso h2{font:400 18px Georgia,serif;color:var(--v)}
+.caso small{font-size:12px;color:var(--suave);letter-spacing:.04em}
+.caso button{position:relative;overflow:hidden;padding:14px 30px;border-radius:12px;background:var(--v);color:#fff;font-weight:600;min-width:150px}
+.caso button>span{position:relative;z-index:1}
+/* 1 elástico */
+.elastico{transition:scale .45s var(--el),background-color .3s}.elastico:hover{scale:1.12;background:var(--ac)}.elastico:active{scale:.92}
+/* 2 relleno deslizante */
+.relleno::before{content:"";position:absolute;inset:0;background:var(--ac);translate:-101% 0;transition:translate .4s cubic-bezier(.7,0,.3,1)}
+.relleno:hover::before{translate:0 0}
+/* 3 onda */
+.onda i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;opacity:.5;animation:rip .7s ease-out forwards}
+@keyframes rip{to{transform:scale(16);opacity:0}}
+.onda{transition:background-color .3s}.onda:hover{background:#1c5a44}
+/* 4 imán */
+.iman{transition:translate .25s ease-out,background-color .3s}.iman:hover{background:var(--ac)}
+/* 5 brillo */
+.brillo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#ffffff80,transparent);transform:translateX(-160%) skewX(-20deg)}
+.brillo:hover::after{transform:translateX(340%) skewX(-20deg);transition:transform .7s ease}
+/* 6 giro 3D */
+.giro{perspective:400px;background:none!important;padding:0!important;overflow:visible!important}
+.giro span{display:block;padding:14px 30px;border-radius:12px;backface-visibility:hidden;transition:transform .55s var(--el)}
+.giro span:first-child{background:var(--v)}
+.giro span:last-child{position:absolute!important;inset:0;background:var(--ac);transform:rotateX(180deg)}
+.giro:hover span:first-child{transform:rotateX(-180deg)}.giro:hover span:last-child{transform:rotateX(0)}
+/* 7 marco que se dibuja */
+.marco{background:none!important;color:var(--v)!important;box-shadow:none}
+.marco i{position:absolute;background:var(--ac);transition:transform .35s ease}
+.marco i:nth-child(1){left:0;top:0;right:0;height:2px;transform:scaleX(0);transform-origin:left}
+.marco i:nth-child(2){right:0;top:0;bottom:0;width:2px;transform:scaleY(0);transform-origin:top;transition-delay:.1s}
+.marco i:nth-child(3){left:0;bottom:0;right:0;height:2px;transform:scaleX(0);transform-origin:right;transition-delay:.2s}
+.marco i:nth-child(4){left:0;top:0;bottom:0;width:2px;transform:scaleY(0);transform-origin:bottom;transition-delay:.3s}
+.marco::before{content:"";position:absolute;inset:0;border:2px solid #0f3d2e26;border-radius:12px}
+.marco:hover i{transform:scale(1)}
+/* 8 texto que sube */
+.texto span{display:block;transition:transform .35s ease}
+.texto span::after{content:attr(data-t);position:absolute;left:0;right:0;top:calc(100% + 28px)}
+.texto:hover span{transform:translateY(-52px)}
+.texto{transition:background-color .35s}.texto:hover{background:var(--ac)}
+/* 9 flecha que entra */
+.flecha{display:inline-flex;align-items:center;gap:0}
+.flecha b{display:inline-block;width:0;opacity:0;transform:translateX(-12px);transition:width .35s,opacity .35s,transform .35s var(--el)}
+.flecha:hover b{width:22px;opacity:1;transform:none}
+.flecha span{transition:transform .35s}
+/* 10 latido */
+.latido:hover{animation:lat .8s ease-in-out infinite;background:var(--ac)}
+@keyframes lat{0%,100%{transform:scale(1)}30%{transform:scale(1.1)}60%{transform:scale(.97)}}
+/* 11 gota desde el cursor */
+.gota::before{content:"";position:absolute;left:var(--gx,50%);top:var(--gy,50%);width:300px;height:300px;margin:-150px;border-radius:50%;background:var(--ac);transform:scale(0);transition:transform .55s ease}
+.gota:hover::before{transform:scale(1)}
+/* 12 inclinación 3D */
+.inclina{transition:transform .2s ease-out,background-color .3s;transform:perspective(500px)}
+.inclina:hover{background:var(--ac)}
+footer{min-height:56px;display:flex;align-items:center;gap:20px;padding:8px 48px;font-size:13px;background:var(--v);color:var(--bg)}
+footer .marca{color:var(--bg);font-size:16px}footer .marca img{height:32px;background:var(--bg);border-radius:6px;padding:2px}
+footer>span{flex:1}footer>button{cursor:pointer;border:1px solid var(--bg);border-radius:999px;padding:4px 16px;transition:background-color .3s,color .3s}
+footer>button:hover{background:var(--bg);color:var(--v)}
+/* puntero: rastro de chispas */
+.chispas{position:fixed;inset:0;pointer-events:none;z-index:99}
+.chispas i{position:absolute;width:9px;height:9px;margin:-4px;background:var(--ac);animation:chispa .8s ease-out forwards}
+.chispas i:nth-child(2n){background:var(--v)}.chispas i:nth-child(3n){width:6px;height:6px}
+@keyframes chispa{from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(0)}}
+/* tarjeta de presentación */
+#contacto{width:min(720px,100% - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 30px 80px #0009}
+#contacto:popover-open{display:grid;grid-template-columns:250px 1fr}
+#contacto::backdrop{background:#14161ab3}
+.perfil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 20px;background:var(--v);color:#fff;text-align:center}
+.perfil img{width:170px;height:170px;margin-bottom:12px;border:4px solid var(--bg);border-radius:50%;object-fit:cover}
+.perfil strong{font:400 23px/1.2 Georgia,serif}.perfil span{font-size:14px;opacity:.8}
+.vias{position:relative;isolation:isolate;padding:26px 28px}
+.vias::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../assets/barco.png) no-repeat 112% 60%/82%;opacity:.11}
+.vias .marca{margin-bottom:8px;font-size:24px}
+.vias>a{display:block;padding:11px 0;border-bottom:1px solid #14161a1f;overflow-wrap:anywhere;cursor:pointer;transition:color .3s,translate .3s var(--el)}
+.vias>a:hover{color:var(--ac);translate:6px 0}
+.vias>a b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.cerrar{display:block;margin:18px 0 0 auto;color:var(--suave);cursor:pointer;transition:color .3s}.cerrar:hover{color:var(--ac)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

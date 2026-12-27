@@ -1,0 +1,555 @@
+<!doctype html>
+<!-- COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me | Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accesos versión 2 · vikingLAN</title>
+<style>
+@property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+* { box-sizing: border-box; margin: 0; }
+body { padding: 24px; background: #15191f; color: #fff; font: 15px "Segoe UI", Arial, sans-serif; }
+body > p { margin: 6px 0 18px; color: #c9d2dc; }
+main { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+article { width: 420px; }
+.card { position: relative; isolation: isolate; height: 560px; overflow: hidden; border-radius: 26px; background: var(--c60); perspective: 1100px; }
+h2 { position: absolute; left: 20px; top: 16px; z-index: 2; font-size: 15px; color: var(--t, #fff); }
+.pruebas { display: flex; gap: 8px; margin-top: 8px; }
+.pruebas button { flex: 1; height: 34px; border: 1px solid #ffffff55; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ficha { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #222831; font-size: 13px; }
+.ficha span { display: flex; align-items: center; gap: 6px; }
+.ficha u { width: 24px; height: 16px; border: 1px solid #fff; border-radius: 4px; }
+.ficha p { width: 100%; }
+.app { position: absolute; inset: 52px 20px 20px; color: var(--t, #fff); }
+.panel { padding: 16px; border-radius: 20px; background: var(--c30); color: #fff; min-height: 130px; animation: entra .45s; }
+.panel b { display: block; margin-bottom: 6px; font-size: 26px; color: var(--c10); }
+@keyframes entra { from { opacity: 0; translate: 0 18px; } }
+nav { position: relative; }
+nav button { font-size: 11px; line-height: 1.2; transition: all .45s cubic-bezier(.34, 1.4, .64, 1); }
+nav button i { display: block; font-size: 20px; font-style: normal; }
+nav svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--c10); stroke-width: 3; opacity: .55; }
+.salir { position: absolute; right: 16px; top: 12px; z-index: 3; padding: 3px 12px; border: 1px solid #8888; border-radius: 12px; font-size: 12px; color: var(--t, #fff); }
+
+/* acceso */
+.login { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px; background: var(--c60); color: var(--t, #fff); }
+.login[hidden] { display: none; }
+.login strong { font-size: 26px; }
+.campo { position: relative; width: 280px; height: 52px; }
+.campo input { width: 100%; height: 100%; padding: 0 20px; border: 2px solid #ffffff55; border-radius: 12px; background: #ffffff14; color: inherit; font: inherit; outline-color: var(--c10); }
+.campo input::placeholder { color: inherit; opacity: .6; }
+.campo input[type="password"] { color: transparent; letter-spacing: 9px; }
+.puntos { position: absolute; left: 20px; top: 0; height: 52px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.puntos span { width: 14px; height: 14px; border-radius: 50%; background: var(--c10); display: grid; place-items: center; font-size: 18px; }
+.entrar { min-width: 180px; height: 50px; border-radius: 14px; background: var(--c10); color: #111; font-weight: 700; }
+.aviso { min-height: 20px; font-weight: 700; color: #ff6b61; }
+.extra { position: absolute; pointer-events: none; z-index: 8; }
+
+/* 1 gotas */
+.d1 .campo input { border-radius: 40px; text-align: center; }
+.d1 .puntos, .d1 .entrar { justify-content: center; }
+.d1 .entrar { min-width: 96px; width: 96px; height: 96px; border-radius: 50%; }
+.d1 .login::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 20%, #8ee2fe33 0 60px, transparent 61px), radial-gradient(circle at 88% 70%, #06688866 0 90px, transparent 91px), radial-gradient(circle at 20% 88%, #35b4d544 0 40px, transparent 41px); }
+.d1 .login > * { position: relative; }
+.d1 .login > .extra { position: absolute; }
+.d1 nav { height: 150px; }
+.d1 nav button { position: absolute; left: calc(var(--n) * 63px); top: 20px; width: 62px; height: 62px; border-radius: 50%; background: var(--c30); }
+.d1 nav button:nth-of-type(even) { top: 74px; }
+.d1 nav [aria-current] { background: var(--c10); color: var(--c60); scale: 1.18; }
+/* 2 metro */
+.d2 .login::before { content: ""; position: absolute; left: 40px; right: 40px; top: 96px; bottom: 96px; border-radius: 18px; background: var(--c30); -webkit-mask: radial-gradient(circle 18px at 0 68%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 18px at 100% 68%, transparent 98%, #000) right / 51% 100% no-repeat; }
+.d2 .login > * { position: relative; }
+.d2 .login > .extra { position: absolute; }
+.d2 .campo { width: 260px; }
+.d2 .entrar { border-radius: 30px; }
+.d2 .app { display: flex; gap: 12px; }
+.d2 nav { width: 150px; height: 400px; }
+.d2 nav::before { content: ""; position: absolute; left: 17px; top: 30px; bottom: 36px; width: 8px; border-radius: 4px; background: var(--c10); }
+.d2 nav button { display: flex; align-items: center; gap: 12px; height: 66px; font-size: 14px; }
+.d2 nav button i { position: relative; width: 24px; height: 24px; margin-left: 9px; border: 5px solid var(--c10); border-radius: 50%; background: var(--c60); font-size: 0; }
+.d2 nav [aria-current] { font-size: 18px; font-weight: 700; }
+.d2 nav [aria-current] i { background: #fff; scale: 1.35; }
+.d2 .panel { flex: 1; height: 400px; }
+/* 3 tambor */
+.d3 .campo { width: 320px; height: 62px; }
+.d3 .campo input { border: 0; background: none; font-size: 34px; font-weight: 800; text-align: center; }
+.d3 .puntos { left: 0; width: 100%; justify-content: center; height: 62px; }
+.d3 .puntos span { width: 22px; height: 22px; }
+.d3 .entrar { background: none; color: var(--c10); font-size: 46px; font-weight: 900; height: 70px; }
+.d3 nav { height: 270px; }
+.d3 nav button { position: absolute; left: 0; width: 100%; top: 110px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.d3 nav button i { display: none; }
+/* 4 circuito */
+.d4 .campo input { border-radius: 4px; border: 3px solid var(--c10); }
+.d4 .campo::after { content: ""; position: absolute; left: -26px; top: 8px; width: 24px; height: 36px; border-block: 3px solid var(--c10); }
+.d4 .campo:first-of-type::before { content: ""; position: absolute; left: 50%; top: 52px; width: 3px; height: 16px; background: var(--c10); }
+.d4 .entrar { border-radius: 4px; box-shadow: 0 0 18px var(--c10); }
+.d4 nav { height: 200px; }
+.d4 nav button { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 3px dashed var(--c10); background: var(--c60); }
+.d4 nav [aria-current] { border-style: solid; background: var(--c10); color: var(--c60); box-shadow: 0 0 26px var(--c10); }
+/* 5 interruptores */
+.d5 { --t: #24352f; }
+.d5 .campo input { border: 0; background: var(--c60); box-shadow: inset 4px 4px 9px #b9c4be, inset -4px -4px 9px #fff; }
+.d5 .puntos span { background: #c25a10; }
+.d5 .login::before { content: "● ● ●"; position: absolute; top: 70px; letter-spacing: 8px; color: var(--c10); }
+.d5 .entrar { min-width: 90px; width: 90px; height: 90px; border-radius: 50%; box-shadow: 7px 7px 14px #b9c4be, -7px -7px 14px #fff; }
+.d5 nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.d5 nav button { position: relative; height: 54px; border-radius: 30px; padding: 0 12px 0 54px; font-size: 13px; text-align: left; background: #cbd5cf; box-shadow: inset 3px 3px 6px #aab5af; }
+.d5 nav button i { position: absolute; left: 5px; top: 5px; width: 44px; height: 44px; border-radius: 50%; background: #fff; line-height: 44px; text-align: center; transition: left .4s; box-shadow: 2px 2px 6px #889; }
+.d5 nav [aria-current] { padding: 0 54px 0 16px; background: var(--c10); }
+.d5 nav [aria-current] i { left: calc(100% - 49px); }
+/* 6 libreta */
+.d6 { --t: #011a80; }
+.d6 .card { background: var(--c60); }
+.d6 .login { background: repeating-linear-gradient(transparent 0 33px, #9fb4e8 34px 35px), var(--c60); font-family: "Segoe Print", cursive; }
+.d6 .login::before { content: ""; position: absolute; left: 34px; top: 0; bottom: 0; width: 2px; background: #e0533d; }
+.d6 .campo input { border: 0; border-bottom: 3px solid #111; border-radius: 0; background: none; }
+.d6 .puntos span { background: #011a80; }
+.d6 .entrar { border: 3px solid #111; box-shadow: 5px 6px 0 #111; rotate: -2deg; }
+.d6 .app { display: flex; }
+.d6 .panel { flex: 1; height: 460px; border-radius: 6px 0 0 6px; }
+.d6 nav { width: 96px; padding-top: 20px; }
+.d6 nav button { display: block; width: 82px; height: 58px; margin-bottom: 8px; border: 2px solid #111; border-left: 0; border-radius: 0 18px 18px 0; background: #fff; }
+.d6 nav [aria-current] { width: 96px; background: var(--c10); font-weight: 700; }
+/* 7 rosquilla */
+.d7 .login::before { content: ""; position: absolute; width: 390px; height: 390px; border: 3px solid var(--c30); border-radius: 50%; box-shadow: 0 0 0 18px #0844c033; }
+.d7 .login > * { position: relative; }
+.d7 .login > .extra { position: absolute; }
+.d7 .campo { width: 250px; }
+.d7 .campo input { border-radius: 30px; text-align: center; }
+.d7 .puntos { left: 0; width: 100%; justify-content: center; }
+.d7 nav { display: flex; justify-content: center; margin-bottom: 8px; }
+.d7 nav svg { width: 300px; height: 300px; overflow: visible; }
+.d7 nav g { cursor: pointer; transition: translate .4s cubic-bezier(.34, 1.5, .64, 1); }
+.d7 nav path { fill: var(--c30); stroke: var(--c60); stroke-width: 3; }
+.d7 nav text { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.d7 nav text:first-of-type { font-size: 20px; }
+.d7 nav [aria-current] path { fill: var(--c10); }
+.d7 nav [aria-current] text { fill: var(--c60); }
+/* 8 consola */
+.d8 .login { align-items: flex-start; font-family: Consolas, monospace; background: #0d0604; }
+.d8 .campo { width: 100%; }
+.d8 .campo input { border: 0; border-radius: 0; background: none; padding-left: 110px; }
+.d8 .campo::before { content: attr(data-pide); position: absolute; left: 0; top: 16px; color: var(--c10); }
+.d8 .puntos { left: 110px; }
+.d8 .puntos span { border-radius: 0; width: 11px; height: 18px; }
+.d8 .entrar { align-self: flex-start; border-radius: 0; min-width: 120px; }
+.d8 .app { font-family: Consolas, monospace; }
+.d8 nav { padding: 10px; margin-bottom: 12px; border: 2px solid var(--c30); border-radius: 10px; background: #0d0604; }
+.d8 nav button { display: block; width: 100%; padding: 4px 8px; font-size: 15px; text-align: left; }
+.d8 nav button i { display: none; }
+.d8 nav button::before { content: "> "; color: var(--c10); }
+.d8 nav [aria-current] { background: var(--c10); color: #270b06; }
+.d8 nav [aria-current]::after { content: " ▮"; }
+.d8 nav [aria-current]::before { color: #270b06; }
+/* 9 panal */
+.d9 .campo input { border: 0; border-radius: 0; background: var(--c30); text-align: center; clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%); }
+.d9 .puntos { left: 0; width: 100%; justify-content: center; }
+.d9 .entrar, .d9 nav button { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.d9 .entrar { min-width: 100px; width: 100px; height: 112px; border-radius: 0; }
+.d9 nav { height: 222px; margin-bottom: 14px; }
+.d9 nav button { position: absolute; left: calc(var(--n) * 112px + 4px); top: 0; width: 106px; height: 120px; background: var(--c30); font-size: 12px; }
+.d9 nav button:nth-of-type(n+4) { left: calc((var(--n) - 3) * 112px + 60px); top: 94px; }
+.d9 nav [aria-current] { background: var(--c10); color: var(--c60); font-weight: 700; scale: 1.08; }
+/* 10 cartas */
+.d10 .login::before { content: ""; position: absolute; width: 330px; height: 440px; border: 3px solid var(--c10); border-radius: 22px; background: var(--c30); box-shadow: 14px 14px 0 #0006, inset 0 0 0 10px var(--c60); }
+.d10 .login > * { position: relative; }
+.d10 .login > .extra { position: absolute; }
+.d10 .campo { width: 240px; }
+.d10 nav { height: 200px; }
+.d10 nav button { position: absolute; top: 40px; left: calc(var(--n) * 54px + 7px); width: 96px; height: 130px; border: 2px solid var(--c10); border-radius: 14px; background: var(--c30); transform-origin: bottom; rotate: calc((var(--n) - 2.5) * 4deg); }
+.d10 nav button:not([aria-current], :hover) { padding-left: 4px; text-align: left; font-size: 10px; }
+.d10 nav button:hover, .d10 nav [aria-current] { rotate: 0deg; translate: 0 -30px; z-index: 2; }
+.d10 nav [aria-current] { background: var(--c10); color: var(--c60); }
+/* 11 riel */
+.d11 .login { align-items: flex-end; padding-right: 0; }
+.d11 .login::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 70px; background: repeating-linear-gradient(45deg, var(--c30) 0 14px, transparent 14px 28px); }
+.d11 .campo input { border-width: 0 0 0 6px; border-color: var(--c10); border-radius: 0; }
+.d11 .entrar { border-radius: 30px 0 0 30px; }
+.d11 .aviso { padding-right: 24px; }
+.d11 .panel { width: 316px; height: 440px; }
+.d11 nav { position: absolute; right: 0; top: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.d11 nav button { display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 10px; width: 52px; height: 52px; border-radius: 26px; background: var(--c30); box-shadow: 0 0 0 2px var(--c60); }
+.d11 nav button span { display: none; font-size: 13px; }
+.d11 nav button:hover { width: 150px; justify-content: flex-start; padding-right: 15px; }
+.d11 nav button:hover span { display: inline; }
+.d11 nav [aria-current] { background: var(--c10); color: var(--c60); }
+/* 12 cubo */
+.d12 .login::before { content: ""; position: absolute; width: 340px; height: 370px; border: 1px solid #ffffff66; border-radius: 30px; background: linear-gradient(135deg, #46bb9144, #ffffff0d); }
+.d12 .login > * { position: relative; }
+.d12 .login > .extra { position: absolute; }
+.d12 .cubo { position: relative; width: 140px; height: 140px; margin: 26px auto 34px; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.4, 1.3, .5, 1); }
+.d12 .cubo div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; border: 2px solid var(--c10); background: #045038ee; font-size: 17px; font-weight: 700; backface-visibility: hidden; }
+.d12 nav { display: flex; justify-content: space-between; margin-bottom: 14px; }
+.d12 nav button { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--c30); font-size: 10px; }
+.d12 nav [aria-current] { background: var(--c10); color: var(--c60); }
+</style>
+</head>
+<body>
+<h1>Accesos, versión 2</h1>
+<p>Clave buena de la muestra: <b>1234</b>. Cualquier otra es incorrecta. Los botones de abajo lo prueban solos.</p>
+<main></main>
+<script>
+'use strict';
+const OPCIONES = [
+  ['⌂', 'HTML', 'La estructura de la pantalla.'],
+  ['▤', 'CSS', 'Color y movimiento, regla 60·30·10.'],
+  ['◎', 'SVG', 'Gráficos vectoriales, nítidos a cualquier tamaño.'],
+  ['⇄', 'JavaScript', 'Crea el menú y habla con el servidor.'],
+  ['⎙', 'Backend', 'Servidor en Python con SQLite.'],
+  ['⟳', 'Seguridad', 'Clave cifrada con sal y bloqueo por fallos.'],
+];
+// nombre, c60, c30, c10
+const DISENOS = [
+  ['Gotas sobre una ola', '#001629', '#066888', '#8ee2fe'],
+  ['Línea de metro', '#110026', '#340958', '#ff6fae'],
+  ['Tambor de palabras', '#2d020c', '#791823', '#ffad94'],
+  ['Circuito', '#0b1202', '#213504', '#d5fc53'],
+  ['Interruptores', '#dfe6e2', '#24352f', '#ff8a3d'],
+  ['Libreta', '#f4f6fb', '#011a80', '#ffe14d'],
+  ['Rosquilla', '#000d3c', '#0844c0', '#72b1fe'],
+  ['Consola', '#270b06', '#671b08', '#f29c61'],
+  ['Panal', '#021a1e', '#037a88', '#72f2f1'],
+  ['Cartas', '#221205', '#5c2b09', '#f9d297'],
+  ['Riel derecho', '#2c0b1c', '#5e2135', '#edaabc'],
+  ['Cubo', '#011a17', '#045038', '#46bb91'],
+];
+const NS = 'http://www.w3.org/2000/svg';
+// pequeña explicación: clave mala y clave buena
+const EFECTOS = [
+  ['las bolitas caen y salpican', 'sube el agua y se vacía'],
+  ['las bolitas botan y se escapan', 'pasa un tren y descubre la pantalla'],
+  ['las bolitas se desordenan y se borran', 'se abren dos puertas'],
+  ['salta un chispazo y las bolitas se funden', 'la corriente sale del botón y enciende todo'],
+  ['las bolitas se desinflan', 'parpadean y se encienden las luces'],
+  ['un lápiz rojo tacha la clave', 'la hoja pasa de página'],
+  ['las bolitas se van por un desagüe', 'la pantalla se abre desde el centro'],
+  ['acceso denegado y la clave se vuelve X', 'arranca la consola línea a línea'],
+  ['unas abejas se llevan las bolitas', 'las celdas se dan la vuelta'],
+  ['las bolitas se barajan', 'se reparten las cartas'],
+  ['las bolitas caen en dominó', 'la pantalla se corre como una cortina'],
+  ['el campo se rompe como un cristal', 'la pantalla gira como un cubo'],
+];
+
+const crear = (padre, etiqueta, clase = '', texto = '') => {
+  const e = padre.appendChild(document.createElement(etiqueta));
+  e.className = clase;
+  e.textContent = texto;
+  return e;
+};
+const vector = (padre, etiqueta, atributos = {}) => {
+  const e = padre.appendChild(document.createElementNS(NS, etiqueta));
+  for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+  return e;
+};
+const azar = (n) => (Math.random() - 0.5) * n;
+const mover = (e, fotogramas, ms, demora = 0) => e.animate(fotogramas, { duration: ms, delay: demora, easing: 'cubic-bezier(.4, 0, .3, 1)', fill: 'forwards' });
+// pieza temporal sobre la tarjeta
+const extra = (card, x, y, estilo = '', texto = '') => {
+  const e = crear(card, 'div', 'extra', texto);
+  e.style.cssText = `left:${x}px;top:${y}px;${estilo}`;
+  setTimeout(() => e.remove(), 2200);
+  return e;
+};
+const lugar = (card, e) => {
+  const a = card.getBoundingClientRect();
+  const b = e.getBoundingClientRect();
+  return { x: b.x - a.x, y: b.y - a.y, w: b.width, h: b.height };
+};
+const cadaPunto = (puntos, fotogramas, ms = 900, paso = 60) => puntos.forEach((p, i) => mover(p, fotogramas(i), ms, i * paso));
+
+// efecto de la clave incorrecta, uno por diseño
+const MAL = [
+  (c, p) => {
+    cadaPunto(p, () => [{}, { translate: '0 190px', offset: .7 }, { translate: '0 215px', opacity: 0 }]);
+    p.forEach((punto, i) => {
+      const { x, y } = lugar(c, punto);
+      mover(extra(c, x - 8, y + 205, 'width:30px;height:10px;border:2px solid var(--c10);border-radius:50%;opacity:0'), [{ opacity: 1, scale: .3 }, { opacity: 0, scale: 2.4 }], 500, 640 + i * 60);
+    });
+  },
+  (c, p) => cadaPunto(p, (i) => [{}, { translate: '0 -46px' }, { translate: '0 0' }, { translate: '0 -90px' }, { translate: '0 0' }, { translate: `${(i - 2) * 80}px -240px`, opacity: 0 }], 1300),
+  (c, p) => cadaPunto(p, () => [{}, { translate: `${azar(240)}px ${azar(240)}px`, rotate: `${azar(720)}deg`, scale: 2.4, opacity: 0 }], 1000, 20),
+  (c, p, campo) => {
+    const { x, y, w } = lugar(c, campo);
+    for (let i = 0; i < 9; i++) mover(extra(c, x + Math.random() * w, y + azar(50) + 10, 'font-size:34px;color:#fff36b;opacity:0', '⚡'), [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], 260, i * 90);
+    cadaPunto(p, () => [{}, { background: '#fff', scale: 1.5 }, { background: '#fff36b' }, { translate: '0 18px', scale: '1.8 .15', background: '#8a6d00', opacity: 0 }]);
+  },
+  (c, p) => cadaPunto(p, (i) => [{}, { scale: 2.6 }, { scale: '2 1.2', translate: `${azar(30)}px -8px` }, { scale: .9, translate: `${azar(60)}px 6px` }, { scale: '.7 .15', translate: `${azar(40)}px 30px`, opacity: .4 }], 1200, 80),
+  (c, p, campo) => {
+    const { x, y } = lugar(c, campo);
+    const lienzo = extra(c, x, y, 'width:280px;height:52px');
+    const svg = vector(lienzo, 'svg', { width: 280, height: 52 });
+    const trazo = vector(svg, 'path', { d: 'M12 34L30 16L44 38L62 14L76 40L96 15L110 37L128 14L142 39L162 16L176 36L196 18L210 34', fill: 'none', stroke: '#d9261c', 'stroke-width': 4, pathLength: 1, 'stroke-dasharray': 1 });
+    mover(trazo, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 800);
+    mover(extra(c, x, y - 6, 'font-size:34px', '✏️'), [{ translate: '0 0' }, { translate: '200px 8px' }], 800);
+    cadaPunto(p, () => [{}, {}, { opacity: .15 }], 1200, 0);
+  },
+  (c, p, campo) => {
+    const { x, y } = lugar(c, campo);
+    const hoyo = { x: x + 140, y: y + 110 };
+    mover(extra(c, hoyo.x - 30, hoyo.y - 30, 'width:60px;height:60px;border-radius:50%;background:conic-gradient(#000,#72b1fe,#000,#72b1fe,#000)'), [{ scale: 0 }, { scale: 1, rotate: '1turn' }, { scale: 0, rotate: '3turn' }], 1500);
+    p.forEach((punto, i) => {
+      const a = lugar(c, punto);
+      const dx = hoyo.x - a.x - 7;
+      const dy = hoyo.y - a.y - 7;
+      mover(punto, [{}, { translate: `${dx + 40}px ${dy - 30}px` }, { translate: `${dx - 24}px ${dy + 12}px`, scale: .7 }, { translate: `${dx}px ${dy}px`, scale: 0 }], 900, 250 + i * 70);
+    });
+  },
+  (c, p) => {
+    p.forEach((punto) => { punto.style.cssText = 'background:none;color:#ff6b61;width:11px'; punto.textContent = '✕'; });
+    const { x, y } = lugar(c, c.querySelector('.entrar'));
+    const linea = extra(c, x, y + 100, 'color:#ff6b61;font:700 22px Consolas,monospace;white-space:nowrap;overflow:hidden', '>> ACCESO DENEGADO');
+    mover(linea, [{ width: '0px' }, { width: '230px' }], 700);
+  },
+  (c, p) => p.forEach((punto, i) => {
+    const { x, y } = lugar(c, punto);
+    const abeja = extra(c, x - 12, y - 16, 'width:40px;height:30px');
+    const svg = vector(abeja, 'svg', { width: 40, height: 30, viewBox: '0 0 40 30' });
+    vector(svg, 'ellipse', { cx: 14, cy: 8, rx: 7, ry: 9, fill: '#ffffffaa' });
+    vector(svg, 'ellipse', { cx: 25, cy: 8, rx: 7, ry: 9, fill: '#ffffffaa' });
+    vector(svg, 'ellipse', { cx: 20, cy: 18, rx: 14, ry: 10, fill: '#ffd23f' });
+    vector(svg, 'path', { d: 'M15 9V27M24 9V27', stroke: '#111', 'stroke-width': 4 });
+    const sale = `${180 + azar(120)}px ${-260 + azar(80)}px`;
+    mover(abeja, [{ translate: `${-300}px ${azar(200)}px` }, { translate: '0 0', offset: .4 }, { translate: '0 0', offset: .5 }, { translate: sale }], 1600, i * 60);
+    mover(punto, [{}, { translate: '0 0', offset: .5 }, { translate: sale, opacity: 0 }], 1600, i * 60);
+  }),
+  (c, p) => {
+    const paso = 22;
+    cadaPunto(p, (i) => [{}, { translate: `${(p.length - 1 - 2 * i) * paso}px ${i % 2 ? -34 : 34}px` }, { translate: `${azar(6) * paso}px 0`, rotate: 'y 540deg' }, { translate: '0 40px', rotate: 'y 900deg', opacity: 0 }], 1300, 30);
+  },
+  (c, p) => cadaPunto(p, () => [{}, { rotate: '90deg', scale: '1 .5' }, { translate: '320px 0', opacity: 0 }], 900, 110),
+  (c, p, campo) => {
+    const { x, y, w, h } = lugar(c, campo);
+    const cortes = ['0 0,35% 0,22% 100%,0 100%', '35% 0,60% 0,48% 55%', '35% 0,48% 55%,55% 100%,22% 100%', '60% 0,100% 0,78% 45%,48% 55%', '48% 55%,78% 45%,70% 100%,55% 100%', '78% 45%,100% 0,100% 100%,70% 100%'];
+    cortes.forEach((corte, i) => mover(extra(c, x, y, `width:${w}px;height:${h}px;background:#46bb9155;border:2px solid #fff;clip-path:polygon(${corte})`), [{}, { translate: `${azar(40)}px ${azar(30)}px`, offset: .2 }, { translate: `${azar(200)}px 320px`, rotate: `${azar(120)}deg`, opacity: 0 }], 1200, i * 30));
+    cadaPunto(p, () => [{}, { translate: `${azar(80)}px 300px`, opacity: 0 }], 1100, 20);
+  },
+];
+
+// copia de la pantalla de acceso, para partirla o girarla
+const copia = (card, login, corte) => {
+  const c = login.cloneNode(true);
+  c.classList.add('extra');
+  c.style.clipPath = corte;
+  card.append(c);
+  setTimeout(() => c.remove(), 1600);
+  return c;
+};
+// salida al acertar, una por diseño; la pantalla se oculta al terminar
+const BIEN = [
+  (c, l) => {
+    const agua = extra(c, 0, 0, 'width:100%;height:120%;background:var(--c10);border-radius:45% 45% 0 0/60px 60px 0 0');
+    mover(agua, [{ translate: '0 100%' }, { translate: '0 -10%', offset: .5 }, { translate: '0 100%' }], 1600);
+    return mover(l, [{}, { opacity: 1, offset: .99 }, { opacity: 0 }], 800);
+  },
+  (c, l) => {
+    const tren = extra(c, 0, 200, 'width:420px;height:130px');
+    const svg = vector(tren, 'svg', { width: 420, height: 130 });
+    vector(svg, 'path', { d: 'M0 14H360Q416 20 416 86V106H0Z', fill: '#ff6fae' });
+    for (let x = 24; x < 340; x += 74) vector(svg, 'rect', { x, y: 34, width: 52, height: 34, rx: 8, fill: '#110026' });
+    for (const x of [50, 120, 300, 370]) vector(svg, 'circle', { cx: x, cy: 110, r: 16, fill: '#fff' });
+    mover(tren, [{ translate: '-100% 0' }, { translate: '110% 0' }], 1400);
+    return mover(l, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], 1100, 250);
+  },
+  (c, l) => {
+    mover(copia(c, l, 'inset(0 50% 0 0)'), [{}, { translate: '-52% 0' }], 1100);
+    mover(copia(c, l, 'inset(0 0 0 50%)'), [{}, { translate: '52% 0' }], 1100);
+    return mover(l, [{ opacity: 0 }, { opacity: 0 }], 1100);
+  },
+  (c, l) => {
+    const { x, y, w, h } = lugar(c, l.querySelector('.entrar'));
+    for (let i = 0; i < 10; i++) mover(extra(c, x + w / 2, y + h / 2, 'width:260px;height:4px;background:var(--c10);box-shadow:0 0 14px var(--c10);transform-origin:left'), [{ rotate: `${i * 36}deg`, scale: '0 1' }, { rotate: `${i * 36}deg`, scale: '1 1', opacity: 1 }, { rotate: `${i * 36}deg`, scale: '1 1', opacity: 0 }], 900);
+    const punto = `${x + w / 2}px ${y + h / 2}px`;
+    return mover(l, [{ clipPath: `circle(100% at ${punto})` }, { clipPath: `circle(0% at ${punto})` }], 700, 500);
+  },
+  (c, l) => {
+    mover(c.querySelector('.app'), [{ filter: 'brightness(.1)' }, { filter: 'brightness(1.2)' }, { filter: 'brightness(.3)' }, { filter: 'brightness(1.1)' }, { filter: 'brightness(.6)' }, { filter: 'none' }], 1100, 350).onfinish = function () { this.cancel(); };
+    return mover(l, [{}, { opacity: 0 }], 350);
+  },
+  (c, l) => mover(l, [{ transformOrigin: 'left center' }, { transformOrigin: 'left center', transform: 'rotateY(-105deg)', boxShadow: '30px 0 50px #0008' }], 1200),
+  (c, l) => mover(l, [{ '--r': '0px', maskImage: 'radial-gradient(circle, transparent var(--r), #000 calc(var(--r) + 2px))' }, { '--r': '380px', maskImage: 'radial-gradient(circle, transparent var(--r), #000 calc(var(--r) + 2px))' }], 1100),
+  (c, l) => {
+    const caja = extra(c, 0, 0, 'width:100%;height:100%;padding:40px;background:#0d0604;color:var(--c10);font:16px/2 Consolas,monospace;white-space:pre');
+    ['> clave correcta', '> cargando html ...... ok', '> cargando css ....... ok', '> cargando svg ....... ok', '> abriendo sesión ... ok'].forEach((t, i) => mover(crear(caja, 'div', '', t), [{ opacity: 0 }, { opacity: 1 }], 60, i * 220));
+    mover(caja, [{}, { opacity: 0 }], 350, 1400);
+    return mover(l, [{}, { opacity: 0 }], 100, 100);
+  },
+  (c, l) => {
+    for (let f = 0; f < 7; f++) for (let k = 0; k < 6; k++) mover(extra(c, k * 84 - (f % 2) * 42, f * 84 - 20, 'width:86px;height:100px;background:var(--c10);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)'), [{ opacity: 0, rotate: 'y 90deg' }, { opacity: 1, rotate: 'y 0deg', offset: .35 }, { opacity: 1, offset: .6 }, { opacity: 0, rotate: 'y 90deg' }], 1100, (f + k) * 60);
+    return mover(l, [{}, { opacity: 1, offset: .99 }, { opacity: 0 }], 850);
+  },
+  (c, l) => {
+    for (let i = 0; i < 12; i++) {
+      const carta = extra(c, 165, 210, 'width:90px;height:130px;border:2px solid var(--c10);border-radius:12px;background:var(--c30);display:grid;place-items:center;font-size:30px;opacity:0', '★');
+      mover(carta, [{ opacity: 1 }, { translate: `${Math.cos(i) * 300}px ${Math.sin(i) * 340}px`, rotate: `${azar(540)}deg`, opacity: 1 }], 900, i * 60);
+    }
+    return mover(l, [{}, { opacity: 0 }], 600, 200);
+  },
+  (c, l) => mover(l, [{}, { translate: '40px 0', offset: .2 }, { translate: '-105% 0' }], 900),
+  (c, l) => {
+    mover(c.querySelector('.app'), [{ transformOrigin: 'left center', transform: 'rotateY(90deg) translateZ(1px)' }, { transformOrigin: 'left center', transform: 'none' }], 1000).onfinish = function () { this.cancel(); };
+    return mover(l, [{ transformOrigin: 'right center' }, { transformOrigin: 'right center', transform: 'rotateY(-90deg)', filter: 'brightness(.4)' }], 1000);
+  },
+];
+
+// porción de la rosquilla entre dos ángulos
+const porcion = (n) => {
+  const punto = (r, g) => `${(150 + r * Math.cos(g)).toFixed(1)} ${(150 + r * Math.sin(g)).toFixed(1)}`;
+  const a = (n * 60 - 120) * Math.PI / 180;
+  const b = a + Math.PI / 3;
+  return `M${punto(140, a)}A140 140 0 0 1 ${punto(140, b)}L${punto(56, b)}A56 56 0 0 0 ${punto(56, a)}Z`;
+};
+
+const botones = (nav) => OPCIONES.map(([icono, nombre], n) => {
+  const b = crear(nav, 'button');
+  b.style.setProperty('--n', n);
+  crear(b, 'i', '', icono);
+  crear(b, 'span', '', nombre);
+  return b;
+});
+
+// menú propio de cada diseño; devuelve los botones y lo que hace al elegir
+const menu = (app, m) => {
+  if (m === 1 || m === 5) {
+    const primero = m === 1;
+    const nav = primero ? crear(app, 'nav') : null;
+    const panel = crear(app, 'div', 'panel');
+    return { panel, lista: botones(nav ?? crear(app, 'nav')), alElegir: () => {} };
+  }
+  if (m === 11) {
+    const cubo = crear(app, 'div', 'cubo');
+    const giros = ['', 'rotateY(90deg)', 'rotateY(180deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
+    OPCIONES.forEach(([icono, nombre], n) => { crear(cubo, 'div', '', `${icono} ${nombre}`).style.transform = `${giros[n]} translateZ(70px)`; });
+    const vistas = ['', 'rotateY(-90deg)', 'rotateY(-180deg)', 'rotateY(90deg)', 'rotateX(-90deg)', 'rotateX(90deg)'];
+    const lista = botones(crear(app, 'nav'));
+    return { lista, panel: crear(app, 'div', 'panel'), alElegir: (n) => { cubo.style.transform = `rotateX(-18deg) rotateY(-24deg) ${vistas[n]}`; } };
+  }
+  const nav = crear(app, 'nav');
+  if (m === 6) {
+    const svg = vector(nav, 'svg', { viewBox: '0 0 300 300' });
+    const lista = OPCIONES.map(([icono, nombre], n) => {
+      const g = vector(svg, 'g', { tabindex: 0, role: 'button' });
+      vector(g, 'path', { d: porcion(n) });
+      const a = (n * 60 - 90) * Math.PI / 180;
+      const x = 150 + 98 * Math.cos(a);
+      const y = 150 + 98 * Math.sin(a);
+      vector(g, 'text', { x, y: y - 4 }).textContent = icono;
+      vector(g, 'text', { x, y: y + 14 }).textContent = nombre;
+      g.dataset.fuera = `${14 * Math.cos(a)}px ${14 * Math.sin(a)}px`;
+      return g;
+    });
+    return { lista, panel: crear(app, 'div', 'panel'), alElegir: (n) => lista.forEach((g, i) => { g.style.translate = i === n ? g.dataset.fuera : '0 0'; }) };
+  }
+  if (m === 0) vector(vector(nav, 'svg', { class: 'fondo', viewBox: '0 0 380 150', preserveAspectRatio: 'none' }), 'path', { d: 'M0 78q47-60 95 0t95 0t95 0t95 0' });
+  if (m === 3) vector(vector(nav, 'svg', { class: 'fondo', viewBox: '0 0 380 200', preserveAspectRatio: 'none' }), 'path', { d: 'M46 46H120L190 58L260 46H334M46 46V154M334 46V154M190 58V142M46 154H120L190 142L260 154H334' });
+  const lista = botones(nav);
+  if (m === 3) lista.forEach((b, n) => { b.style.left = `${(n % 3) * 144 + 9}px`; b.style.top = `${n < 3 ? (n === 1 ? 21 : 9) : (n === 4 ? 105 : 117)}px`; });
+  const panel = crear(app, 'div', 'panel');
+  const alElegir = m === 2
+    ? (s) => lista.forEach((b, n) => {
+      const d = ((n - s + 8) % 6) - 2;
+      b.style.translate = `0 ${d * 42}px`;
+      b.style.scale = d ? 0.62 - Math.abs(d) * 0.07 : 1.25;
+      b.style.opacity = 1 - Math.abs(d) * 0.28;
+      b.style.color = d ? '#fff' : 'var(--c10)';
+    })
+    : () => {};
+  return { lista, panel, alElegir };
+};
+
+DISENOS.forEach(([nombre, c60, c30, c10], m) => {
+  const articulo = crear(document.querySelector('main'), 'article', `d${m + 1}`);
+  articulo.style.cssText = `--c60:${c60};--c30:${c30};--c10:${c10}`;
+  const card = crear(articulo, 'div', 'card');
+  crear(card, 'h2', '', `${m + 1} · ${nombre}`);
+  const salir = crear(card, 'button', 'salir', 'Salir');
+  const app = crear(card, 'div', 'app');
+  const { lista, panel, alElegir } = menu(app, m);
+  const elegir = (n) => {
+    lista.forEach((b, i) => b.toggleAttribute('aria-current', i === n));
+    panel.replaceChildren();
+    crear(panel, 'b', '', OPCIONES[n][1]);
+    panel.append(OPCIONES[n][2]);
+    panel.getAnimations().forEach((a) => { a.cancel(); a.play(); });
+    alElegir(n);
+  };
+  lista.forEach((b, n) => { b.addEventListener('click', () => elegir(n)); });
+  elegir(0);
+
+  const login = crear(card, 'form', 'login');
+  login.noValidate = true;
+  crear(login, 'strong', '', 'Iniciar sesión');
+  const [usuario, clave] = [['Usuario', 'text', 'login:'], ['Contraseña', 'password', 'password:']].map(([texto, tipo, pide]) => {
+    const campo = crear(login, 'div', 'campo');
+    campo.dataset.pide = pide;
+    const input = crear(campo, 'input');
+    Object.assign(input, { type: tipo, placeholder: texto, ariaLabel: texto, autocomplete: 'off', maxLength: 9 });
+    return input;
+  });
+  const fila = crear(clave.parentElement, 'div', 'puntos');
+  const pintar = () => fila.replaceChildren(...Array.from(clave.value, () => document.createElement('span')));
+  clave.addEventListener('input', () => { pintar(); clave.placeholder = 'Contraseña'; });
+  crear(login, 'button', 'entrar', 'Entrar');
+  const aviso = crear(login, 'div', 'aviso');
+  let ocupado = false;
+
+  login.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (ocupado) return;
+    if (!usuario.value || !clave.value) { aviso.textContent = 'Falta el usuario o la contraseña.'; return; }
+    ocupado = true;
+    aviso.textContent = '';
+    if (clave.value !== '1234') {
+      clave.placeholder = '';
+      MAL[m](card, [...fila.children], clave.parentElement);
+      setTimeout(() => {
+        clave.value = '';
+        pintar();
+        clave.placeholder = 'Contraseña';
+        aviso.textContent = 'Contraseña incorrecta.';
+        ocupado = false;
+      }, 1900);
+      return;
+    }
+    BIEN[m](card, login).onfinish = () => {
+      login.hidden = true;
+      login.getAnimations().forEach((a) => a.cancel());
+    };
+  });
+  salir.addEventListener('click', () => {
+    login.reset();
+    pintar();
+    aviso.textContent = '';
+    login.hidden = false;
+    ocupado = false;
+  });
+
+  const pruebas = crear(articulo, 'div', 'pruebas');
+  for (const [texto, valor] of [['Probar clave mala', 'mal123'], ['Probar clave buena', '1234']]) {
+    crear(pruebas, 'button', '', texto).addEventListener('click', () => {
+      if (ocupado && !login.hidden) return;
+      salir.click();
+      usuario.value = 'vikingo';
+      clave.value = valor;
+      pintar();
+      setTimeout(() => login.requestSubmit(), 350);
+    });
+  }
+
+  const ficha = crear(articulo, 'div', 'ficha');
+  [['60 %', c60], ['30 %', c30], ['10 %', c10]].forEach(([parte, tono]) => {
+    const muestra = crear(ficha, 'span');
+    crear(muestra, 'u').style.background = tono;
+    muestra.append(parte);
+  });
+  crear(ficha, 'p', '', `Clave mala: ${EFECTOS[m][0]}. Clave buena: ${EFECTOS[m][1]}.`);
+});
+// enlace directo del catálogo: menus-v2.html#3
+const pedido = document.querySelectorAll('article')[location.hash.slice(1) - 1];
+if (pedido) {
+  pedido.style.outline = '4px solid #fff';
+  pedido.scrollIntoView({ block: 'center' });
+}
+</script>
+</body>
+</html>

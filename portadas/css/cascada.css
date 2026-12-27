@@ -1,0 +1,66 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* cascada.html · cascada.js · color 60·30·10: esmeralda nocturno, verde bosque, rojo tomate */
+:root{--n:#011a17;--e:#02372a;--m:#46bb91;--h:#bef5e0;--bg:#f4f1ea;--v:#0f3d2e;--ac:#d9502a;--tinta:#14161a;--suave:#5d636d;--el:cubic-bezier(.34,1.4,.64,1)}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(160deg,var(--n),var(--e));color:var(--h);font:16px/1.5 "Segoe UI Variable Display","Segoe UI",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a,button{color:inherit;text-decoration:none;font:inherit;border:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+h1{font:400 clamp(40px,3.4vw,96px)/1.08 Georgia,serif;letter-spacing:-.02em;margin:10px 0 14px;color:#fff}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;transition:scale .4s var(--el)}
+.marca:hover{scale:1.05}.marca img{height:44px;background:var(--bg);border-radius:8px;padding:2px}.marca b{color:var(--ac)}
+.nav{height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 48px}
+.nav nav{display:flex;gap:28px;font-size:15px}
+.nav nav>*{position:relative;transition:color .3s}.nav nav>:hover{color:#fff}
+.nav nav>::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nav nav>:hover::after{transform:scaleX(1)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;width:100%;padding:0 clamp(24px,6vw,150px)}
+.vidrio{background:rgba(21,125,86,.2);backdrop-filter:blur(14px);border:1px solid rgba(190,245,224,.22);border-radius:24px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.eyebrow{color:var(--m);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600}
+.sub{opacity:.85}
+.bt{margin:24px 0}
+.bt a,.bt button{display:inline-block;padding:12px 28px;border-radius:999px;margin-right:12px;transition:translate .4s var(--el),scale .4s var(--el),background-color .3s,color .3s}
+.bt>*:hover{translate:0 -4px;scale:1.05}.bt>*:active{scale:.96}
+.b1{background:var(--ac);color:#fff}.b1:hover{background:#ef6238}
+.b2{border:2px solid var(--m);color:var(--h)}.b2:hover{background:rgba(70,187,145,.22)}
+ul{list-style:none;display:flex;gap:28px;padding:0}
+li b{font:400 34px Georgia,serif;color:#fff}
+.cae svg{width:100%;height:auto;display:block}
+.nb{animation:deriva 11s ease-in-out infinite alternate}.n2{animation-duration:15s;animation-delay:-6s}
+@keyframes deriva{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.halo{animation:pulso 6s ease-in-out infinite alternate}
+@keyframes pulso{from{opacity:.6}to{opacity:1}}
+.lu{animation:luz 4.8s ease-in-out infinite}
+@keyframes luz{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:1;transform:translateY(-10px)}}
+/* puntero: halo de luz y ondas de agua */
+.cur,.cur *{cursor:none!important}
+.cur:has(:popover-open),.cur:has(:popover-open) *{cursor:auto!important}
+.luna{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:scale .3s var(--el),opacity .3s;background:radial-gradient(circle at 35% 35%,#fff,#bef5e0 60%,#9fe0c6);box-shadow:0 0 12px 3px rgba(190,245,224,.7),0 0 34px 10px rgba(70,187,145,.35)}
+.luna.v{opacity:1}
+.luna.on{scale:1.5;background:radial-gradient(circle at 35% 35%,#fff,#ffe9d6 60%,#f4b79a);box-shadow:0 0 14px 4px rgba(244,183,154,.8),0 0 38px 12px rgba(217,80,42,.35)}
+.luz,.onda{position:fixed;left:0;top:0;pointer-events:none;z-index:99}
+.luz{width:240px;height:240px;margin:-120px;border-radius:50%;background:radial-gradient(circle,rgba(190,245,224,.3),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+.luz.v{opacity:1}
+.onda{width:80px;height:80px;margin:-40px;border-radius:50%;border:2px solid var(--h);animation:onda 1s ease-out forwards}
+.onda+.onda{animation-delay:.12s}
+@keyframes onda{from{opacity:.8;transform:translate(var(--x),var(--y)) scale(.1)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(2.6)}}
+footer{min-height:56px;display:flex;align-items:center;gap:20px;padding:8px 48px;font-size:13px;background:#011210}
+footer .marca{font-size:16px}footer .marca img{height:32px}
+footer>span{flex:1}footer button{border:1px solid var(--m);border-radius:999px;padding:4px 16px;transition:background-color .3s}
+footer button:hover{background:rgba(70,187,145,.22)}
+/* tarjeta de presentación */
+#contacto{width:min(720px,100% - 32px);margin:auto;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 30px 80px #0009}
+#contacto:popover-open{display:grid;grid-template-columns:250px 1fr}
+#contacto::backdrop{background:#14161ab3}
+.perfil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 20px;background:var(--v);color:#fff;text-align:center}
+.perfil img{width:170px;height:170px;margin-bottom:12px;border:4px solid var(--bg);border-radius:50%;object-fit:cover}
+.perfil strong{font:400 23px/1.2 Georgia,serif}.perfil span{font-size:14px;opacity:.8}
+.vias{position:relative;isolation:isolate;padding:26px 28px}
+.vias::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../assets/barco.png) no-repeat 112% 60%/82%;opacity:.11}
+.vias .marca{margin-bottom:8px;font-size:24px;color:var(--tinta)}.vias .marca img{background:none;padding:0}
+.vias>a{display:block;padding:11px 0;border-bottom:1px solid #14161a1f;overflow-wrap:anywhere;transition:color .3s,translate .3s var(--el)}
+.vias>a:hover{color:var(--ac);translate:6px 0}
+.vias>a b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.cerrar{display:block;margin:18px 0 0 auto;color:var(--suave);transition:color .3s}.cerrar:hover{color:var(--ac)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.gt{opacity:0}}

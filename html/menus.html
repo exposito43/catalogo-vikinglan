@@ -1,0 +1,386 @@
+<!doctype html>
+<!-- COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me | Todos los derechos reservados. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menús de muestra · vikingLAN</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; padding: 24px; color: #fff; font: 16px "Segoe UI", Arial, sans-serif; background: linear-gradient(160deg, #101418, #2a333d) fixed; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  body > p { max-width: 900px; margin-bottom: 18px; color: #c9d2dc; }
+  h2 { font-size: 15px; margin-bottom: 16px; color: var(--titulo, #fff); }
+  main { display: flex; flex-wrap: wrap; gap: 26px; }
+
+  /* 60 % base, 30 % apoyo, 10 % acento */
+  section { position: relative; isolation: isolate; width: 420px; padding: 20px; border-radius: 26px; background: linear-gradient(160deg, var(--c60), color-mix(in srgb, var(--c60), var(--c30) 45%)); }
+
+  /* fondos en movimiento, uno distinto por menú; el resto quedan quietos */
+  .lado, .neon, .cuaderno, .rueda, .abanico, .mazo, .riel { overflow: hidden; }
+  .lado::before, .neon::before, .neon::after, .cuaderno::before, .rueda::before, .abanico::before, .mazo::before, .riel::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+  .lado::before { inset: -40%; background: radial-gradient(circle at 30% 40%, #ff6fae55, transparent 32%), radial-gradient(circle at 70% 65%, #7c4dff66, transparent 35%); animation: aurora 8s ease-in-out infinite alternate; }
+  .neon::before { inset: -60%; background: conic-gradient(transparent 0 70%, #d5fc53, transparent 80%); animation: girar 4s linear infinite; }
+  .neon::after { inset: 3px; border-radius: 23px; background: var(--c60); }
+  .cuaderno::before { inset: -22px 0 0 -22px; background: linear-gradient(#dbe2f0 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, #dbe2f0 1px, transparent 1px) 0 0 / 22px 22px; animation: rejilla 2.5s linear infinite; }
+  .rueda::before { background: radial-gradient(#fff 1px, transparent 2px) 0 0 / 61px 53px, radial-gradient(#72b1fe 1px, transparent 2px) 23px 31px / 47px 71px; animation: titilar 1.8s ease-in-out infinite alternate; }
+  .abanico::before { background: repeating-radial-gradient(circle at 50% 78%, transparent 0 34px, #f29c6130 36px 40px); transform-origin: 50% 78%; animation: latir 3s ease-in-out infinite alternate; }
+  .mazo::before { background: linear-gradient(115deg, transparent 38%, #f9d29733 50%, transparent 62%); animation: barrido 4s ease-in-out infinite; }
+  .riel::before { inset: 0 0 -120px; background: radial-gradient(circle, #edaabc40 9px, transparent 11px) 0 0 / 90px 120px, radial-gradient(circle, #edaabc26 4px, transparent 6px) 45px 60px / 90px 120px; animation: burbujas 6s linear infinite; }
+  @keyframes aurora { to { transform: translate(12%, -8%) rotate(40deg); } }
+  @keyframes girar { to { transform: rotate(1turn); } }
+  @keyframes rejilla { to { transform: translate(22px, 22px); } }
+  @keyframes titilar { from { opacity: .15; } to { opacity: .7; } }
+  @keyframes latir { to { transform: scale(1.18); } }
+  @keyframes barrido { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @keyframes burbujas { to { transform: translateY(-120px); } }
+  nav { position: relative; display: flex; justify-content: space-between; border-radius: 18px; }
+  nav i { position: absolute; top: 0; left: 0; z-index: 0; border-radius: 16px; transition: translate .5s cubic-bezier(.34, 1.56, .64, 1), width .3s; }
+  button { position: relative; z-index: 1; width: 62px; height: 60px; border: 0; border-radius: 16px; background: none; color: inherit; font: inherit; font-size: 11px; cursor: pointer; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s, color .25s, background-size .35s, padding .25s; }
+  button span { display: block; font-size: 22px; transition: rotate .45s, scale .25s; }
+  button:hover span { scale: 1.25; }
+  button:active { scale: .9; }
+  .panel { height: 130px; margin-top: 14px; padding: 16px; border-radius: 18px; background: var(--c30); animation: .55s cubic-bezier(.2, .8, .2, 1); }
+  .panel b { display: block; font-size: 24px; margin-bottom: 6px; color: var(--c10); }
+  .regla { display: flex; gap: 3px; margin-top: 14px; font-size: 11px; white-space: nowrap; }
+  .regla u { height: 26px; display: grid; place-items: center; text-decoration: none; border-radius: 6px; outline: 1px solid #8888; }
+
+  .dock { --c60: #001629; --c30: #066888; --c10: #8ee2fe; }
+  .dock nav { background: #066888aa; }
+  .dock button { transform-origin: bottom; }
+  .dock i { background: #8ee2fe66; }
+
+  .lado { --c60: #110026; --c30: #340958; --c10: #ff6fae; }
+  .lado > div:not(.regla, .marca) { display: flex; gap: 14px; }
+  .lado nav { flex-direction: column; flex: none; width: 140px; }
+  .lado button { width: 140px; height: 44px; display: flex; align-items: center; gap: 10px; padding-left: 14px; font-size: 14px; }
+  .lado button:hover { padding-left: 24px; }
+  .lado button:hover span { rotate: 360deg; }
+  .lado i { background: linear-gradient(90deg, #d92b8a, var(--c10)); }
+  .lado .panel { flex: 1; height: 264px; margin: 0; }
+
+  .linea { --c60: #2d020c; --c30: #791823; --c10: #ffad94; }
+  .linea button:hover { transform: translateY(-8px); color: var(--c10); }
+  .linea i { top: 56px; height: 4px; background: var(--c10); }
+
+  .neon { --c60: #0b1202; --c30: #213504; --c10: #d5fc53; }
+  .neon button { color: #a9b894; }
+  .neon button:hover, .neon [aria-current] { color: var(--c10); text-shadow: 0 0 12px var(--c10); transform: translateY(-4px); }
+  .neon i { border: 2px solid var(--c10); box-shadow: 0 0 18px #9fe228, inset 0 0 14px #9fe22866; }
+
+  .relieve { --c60: #dfe6e2; --c30: #24352f; --c10: #ff8a3d; --titulo: #24352f; background: var(--c60); }
+  .relieve nav { color: var(--c30); }
+  .relieve button { background: var(--c60); box-shadow: 5px 5px 10px #b9c4be, -5px -5px 10px #fff; }
+  .relieve button:hover { transform: translateY(-4px); box-shadow: 9px 9px 16px #b9c4be, -7px -7px 14px #fff; }
+  .relieve [aria-current], .relieve button:active { box-shadow: inset 4px 4px 8px #b9c4be, inset -4px -4px 8px #fff; color: #a8480a; }
+
+  .cuaderno { --c60: #f4f6fb; --c30: #011a80; --c10: #ffe14d; --titulo: #011a80; border: 4px solid #111; background: var(--c60); }
+  .cuaderno nav { color: var(--c30); }
+  .cuaderno button { border: 2px solid #111; background: #fff linear-gradient(var(--c10), var(--c10)) no-repeat 0 0 / 0 100%; }
+  .cuaderno button:hover { transform: translate(-3px, -6px) rotate(-4deg); box-shadow: 6px 8px 0 #111; background-size: 100% 100%; }
+  .cuaderno [aria-current] { background-size: 100% 100%; }
+
+  /* formas libres: posiciones calculadas con --n (botón) y --s (elegido) */
+  .escena { position: relative; height: 290px; }
+  .escena .panel { margin: 0; }
+
+  .rueda { --c60: #000d3c; --c30: #0844c0; --c10: #72b1fe; }
+  .rueda nav { position: static; }
+  .rueda button, .abanico button { position: absolute; left: 159px; background: var(--c30); transition: transform .6s cubic-bezier(.34, 1.4, .64, 1), box-shadow .25s; }
+  .rueda button { top: 115px; transform: rotate(calc((var(--n) - var(--s)) * 60deg)) translateY(-115px) rotate(calc((var(--s) - var(--n)) * 60deg)); }
+  .rueda button:hover { box-shadow: 0 0 0 3px var(--c10); }
+  .rueda [aria-current] { background: var(--c10); color: #000d3c; }
+  .rueda .panel { position: absolute; left: 120px; top: 75px; width: 140px; height: 140px; border-radius: 50%; text-align: center; font-size: 12px; padding: 34px 10px; }
+  .rueda .panel b { font-size: 18px; }
+
+  .abanico { --c60: #270b06; --c30: #671b08; --c10: #f29c61; }
+  .abanico nav { position: static; }
+  .abanico button { bottom: 0; transform: rotate(calc(var(--n) * 36deg - 90deg)) translateY(-160px) rotate(calc(90deg - var(--n) * 36deg)); }
+  .abanico button:hover { transform: rotate(calc(var(--n) * 36deg - 90deg)) translateY(-174px) rotate(calc(90deg - var(--n) * 36deg)); }
+  .abanico [aria-current] { background: var(--c10); color: #270b06; }
+  .abanico.cerrado nav button { transform: rotate(-270deg) translateY(0) rotate(270deg) scale(.2); opacity: 0; pointer-events: none; }
+  .abanico .abrir { position: absolute; left: 160px; bottom: 0; z-index: 2; border-radius: 50%; background: var(--c10); color: #270b06; font-size: 30px; }
+  .abanico .panel { position: absolute; left: 105px; bottom: 62px; width: 170px; height: 66px; padding: 6px; text-align: center; font-size: 11px; }
+  .abanico .panel b { font-size: 17px; margin: 0; }
+
+  .panal { --c60: #021a1e; --c30: #037a88; --c10: #72f2f1; }
+  .panal nav { position: static; }
+  .panal button { position: absolute; top: 0; left: calc(var(--n) * 102px + 15px); width: 96px; height: 108px; border-radius: 0; background: var(--c30); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .panal button:nth-child(n+4) { top: 87px; left: calc((var(--n) - 3) * 102px + 66px); }
+  .panal button:hover { transform: scale(1.12); z-index: 2; }
+  .panal [aria-current] { background: var(--c10); color: #021a1e; font-weight: 700; }
+  .panal .panel { position: absolute; bottom: 0; width: 100%; height: 84px; padding: 12px; text-align: center; }
+
+  .mazo { --c60: #221205; --c30: #5c2b09; --c10: #f9d297; }
+  .mazo nav { position: static; }
+  .mazo button { position: absolute; top: 40px; left: calc(var(--n) * 56px + 4px); width: 96px; height: 130px; background: var(--c30); border: 2px solid var(--c10); transform: rotate(calc((var(--n) - 2.5) * 6deg)); transform-origin: bottom; }
+  .mazo button:hover { transform: rotate(0) translateY(-22px); z-index: 3; }
+  .mazo [aria-current] { background: var(--c10); color: #221205; z-index: 2; transform: rotate(0) translateY(-34px) scale(1.08); }
+  .mazo .panel { position: absolute; bottom: 0; width: 100%; height: 100px; }
+
+  .riel { --c60: #2c0b1c; --c30: #5e2135; --c10: #edaabc; }
+  .riel nav { position: absolute; right: 0; top: 0; z-index: 2; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .riel button { width: 46px; height: 46px; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; background: var(--c30); transition: width .4s cubic-bezier(.34, 1.4, .64, 1), background .3s; }
+  .riel em { display: none; font-size: 13px; }
+  .riel button:hover { width: 140px; justify-content: flex-start; padding-right: 14px; box-shadow: inset 0 0 0 2px var(--c10); }
+  .riel button:hover em { display: inline; animation: deslizar .35s; }
+  .riel [aria-current] { background: var(--c10); color: #2c0b1c; }
+  .riel .panel { width: calc(100% - 60px); height: 290px; }
+
+  .mosaico { --c60: #011a17; --c30: #045038; --c10: #46bb91; }
+  .mosaico nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 290px; }
+  .mosaico button { width: auto; height: auto; background: var(--c30); font-size: 14px; }
+  .mosaico button:hover { transform: scale(1.05); box-shadow: 0 0 0 3px var(--c10); }
+  .mosaico .panel { position: absolute; inset: 0; z-index: 3; height: auto; padding: 40px 24px; cursor: pointer; visibility: hidden; clip-path: circle(0 at var(--x0) var(--y0)); transition: clip-path .6s ease, visibility 0s .6s; }
+  .mosaico .panel::after { content: "clic para volver"; display: block; margin-top: 60px; color: var(--c10); }
+  .mosaico.abierto .panel { visibility: visible; clip-path: circle(160% at var(--x0) var(--y0)); transition: clip-path .6s ease; }
+
+  em { font-style: normal; }
+  section { padding-bottom: 56px; }
+  section div.marca { position: absolute; left: 14px; bottom: 10px; z-index: 9; display: flex; align-items: center; gap: 0; padding: 3px 12px 3px 8px; border-radius: 20px; background: #001629d9; color: #fff; font-size: 13px; font-weight: 700; }
+  .marca img { height: 26px; margin-right: 7px; }
+  .marca b { color: var(--c10); }
+
+  /* pantalla de acceso de cada menú */
+  .acceso { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 44px; border-radius: inherit; background: var(--c60); color: var(--titulo, #fff); }
+  .acceso[hidden] { display: none; }
+  .acceso strong { font-size: 24px; text-align: center; }
+  .acceso input { height: 46px; padding: 0 16px; border: 2px solid #8886; border-radius: 12px; background: #ffffff1f; color: inherit; font: inherit; cursor: inherit; outline: none; transition: all .35s; }
+  .acceso input::placeholder { color: inherit; opacity: .65; }
+  .acceso .clave { -webkit-text-security: disc; }
+  section .acceso input[type="submit"][value] { border: 0; border-radius: 12px; background: var(--c10); color: #111; font-weight: 700; }
+  .acceso small { min-height: 18px; text-align: center; }
+  .salir { position: absolute; top: 14px; right: 14px; z-index: 5; padding: 3px 10px; border: 1px solid #8888; border-radius: 10px; background: none; color: var(--titulo, #fff); font-size: 12px; cursor: inherit; }
+
+  /* un efecto de escritura distinto en cada acceso */
+  .dock .acceso input:focus { box-shadow: 0 0 0 6px #8ee2fe44; transform: scale(1.04); }
+  .lado .acceso input { border-width: 0 0 2px; border-radius: 0; background: linear-gradient(var(--c10), var(--c10)) no-repeat 50% 100% / 0 3px; }
+  .lado .acceso input:focus { background-size: 100% 3px; }
+  .linea .acceso input:focus { transform: translateX(14px); border-color: var(--c10); }
+  .neon .acceso input:focus { border-color: var(--c10); box-shadow: 0 0 16px #9fe228, inset 0 0 10px #9fe22855; letter-spacing: 2px; }
+  .relieve .acceso input { border: 0; background: var(--c60); box-shadow: 5px 5px 10px #b9c4be, -5px -5px 10px #fff; }
+  .relieve .acceso input:focus { box-shadow: inset 4px 4px 8px #b9c4be, inset -4px -4px 8px #fff; }
+  .cuaderno .acceso input { border-color: #111; background: #fff linear-gradient(var(--c10), var(--c10)) no-repeat 0 0 / 0 100%; }
+  .cuaderno .acceso input:focus { background-size: 100% 100%; transform: rotate(-1deg); box-shadow: 5px 6px 0 #111; }
+  .rueda .acceso input { border-radius: 23px; text-align: center; }
+  .rueda .acceso input:focus { border: 2px dashed var(--c10); padding: 0 34px; }
+  .abanico .acceso input:focus { border-radius: 23px 4px; background: #f29c6133; }
+  .panal .acceso input { border-radius: 0; border: 0; background: var(--c30); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); text-align: center; }
+  .panal .acceso input:focus { background: #72f2f1; color: #021a1e; }
+  .mazo .acceso input:focus { transform: perspective(500px) rotateX(18deg) translateY(-4px); border-color: var(--c10); }
+  .riel .acceso input { border-width: 0 0 0 4px; }
+  .riel .acceso input:focus { border-left: 22px solid var(--c10); }
+  .mosaico .acceso input:focus { border-radius: 0; outline: 3px solid var(--c10); outline-offset: 5px; }
+
+  /* una transición por menú al cambiar de pestaña */
+  [data-t="deslizar"] .panel { animation-name: deslizar; }
+  [data-t="circulo"] .panel { animation-name: circulo; }
+  [data-t="giro"] .panel { animation-name: giro; }
+  [data-t="zoom"] .panel { animation-name: zoom; }
+  [data-t="subir"] .panel { animation-name: subir; }
+  [data-t="cortina"] .panel { animation-name: cortina; }
+  [data-t="panal"] .panel { animation-name: panal; }
+  @keyframes panal { from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); } to { clip-path: polygon(-20% 50%, 10% -20%, 90% -20%, 120% 50%, 90% 120%, 10% 120%); } }
+  section button { cursor: inherit; }
+  .chispa { position: absolute; z-index: 9; font-size: 22px; line-height: 1; translate: -50% -50%; pointer-events: none; }
+  @keyframes deslizar { from { opacity: 0; transform: translateX(60px); } }
+  @keyframes circulo { from { clip-path: circle(0 at 0 0); } to { clip-path: circle(150% at 0 0); } }
+  @keyframes giro { from { opacity: 0; transform: perspective(600px) rotateX(-85deg); } }
+  @keyframes zoom { from { opacity: 0; transform: scale(1.3); filter: blur(10px); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+  @keyframes cortina { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<h1>Doce accesos y menús con la regla 60·30·10</h1>
+<p>El 60 % da el ambiente, el 30 % separa las zonas y da peso, y el 10 % indica dónde mirar y dónde hacer clic.</p>
+<main>
+  <section class="dock" data-t="deslizar"><h2>1. Azul hielo · entra deslizando</h2><nav></nav><div class="panel"></div></section>
+  <section class="lado" data-t="circulo"><h2>2. Amatista y rosa · se abre en círculo</h2><div><nav></nav><div class="panel"></div></div></section>
+  <section class="linea" data-t="giro"><h2>3. Coral · gira como una tarjeta</h2><nav><i></i></nav><div class="panel"></div></section>
+  <section class="neon" data-t="zoom"><h2>4. Lima neón · zoom con desenfoque</h2><nav><i></i></nav><div class="panel"></div></section>
+  <section class="relieve" data-t="subir"><h2>5. Menta y naranja · sube con rebote</h2><nav></nav><div class="panel" style="color:#fff"></div></section>
+  <section class="cuaderno" data-t="cortina"><h2>6. Cuaderno · baja como una cortina</h2><nav></nav><div class="panel" style="color:#fff"></div></section>
+  <section class="rueda" data-t="circulo"><h2>7. Rueda · gira hasta poner arriba la elegida</h2><div class="escena"><nav></nav><div class="panel"></div></div></section>
+  <section class="abanico" data-t="subir"><h2>8. Abanico · se despliega desde el botón</h2><div class="escena"><nav></nav><div class="panel"></div><button class="abrir" aria-label="Abrir o cerrar">+</button></div></section>
+  <section class="panal" data-t="panal"><h2>9. Panal · la celda elegida se enciende</h2><div class="escena"><nav></nav><div class="panel"></div></div></section>
+  <section class="mazo" data-t="giro"><h2>10. Cartas · la elegida sale del mazo</h2><div class="escena"><nav></nav><div class="panel"></div></div></section>
+  <section class="riel" data-t="deslizar"><h2>11. Riel derecho · el nombre sale al pasar</h2><div class="escena"><nav></nav><div class="panel"></div></div></section>
+  <section class="mosaico"><h2>12. Mosaico · la casilla se abre a pantalla</h2><div class="escena"><nav></nav><div class="panel"></div></div></section>
+</main>
+<script>
+  const TEMAS = [
+    ['⌂', 'Inicio', 'Resumen del laboratorio'],
+    ['▤', 'Servidor', 'VirtualBox y Windows Server'],
+    ['◎', 'Dominio', 'Active Directory, usuarios y grupos'],
+    ['⇄', 'Red', 'DNS, DHCP e IP fija'],
+    ['⎙', 'Impresión', 'Impresora compartida y permisos'],
+    ['⟳', 'Copias', 'Copia y restauración'],
+  ];
+  const REGLA = [['var(--c60)', 6, '60 % base'], ['var(--c30)', 3, '30 % apoyo'], ['var(--c10)', 1, '10 %']];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // un puntero por menú: trazo SVG, color y punto de clic
+  const PUNTEROS = [
+    ['M2 2l22 10-10 3-3 10z', '#8ee2fe', 2],
+    ['M14 25C-6 12 7-2 14 8c7-10 20 4 0 17z', '#ff6fae', 14],
+    ['M14 2l3 9 9 3-9 3-3 9-3-9-9-3 9-3z', '#ffad94', 14],
+    ['M13 2h2v10h11v4H15v10h-2V16H2v-4h11z', '#d5fc53', 14],
+    ['M14 6a8 8 0 100 16 8 8 0 100-16z', '#ff8a3d', 14],
+    ['M2 26l3-9L19 3l6 6-14 14z', '#ffe14d', 2],
+    ['M14 2l12 12-12 12L2 14z', '#72b1fe', 14],
+    ['M2 2l24 8-16 16z', '#f29c61', 2],
+    ['M14 3a11 11 0 100 22 11 11 0 100-22zm0 5a6 6 0 110 12 6 6 0 110-12z', '#72f2f1', 14],
+    ['M14 2l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z', '#f9d297', 14],
+    ['M2 2h16l-5 5 11 11-6 6L7 13l-5 5z', '#edaabc', 2],
+    ['M8 3h12l6 11-6 11H8L2 14z', '#46bb91', 14],
+  ];
+  // un efecto por menú: signo, cantidad, radio, caída, giro y escala final
+  const EFECTOS = [
+    ['◯', 1, 0, 0, 0, 5], ['♥', 6, 45, -90, 0, 1], ['✦', 8, 80, 0, 180, .3], ['⚡', 6, 60, 0, 30, 1.6],
+    ['✔', 1, 0, -80, 0, 2.5], ['■', 14, 60, 90, 540, .6], ['◇', 1, 0, 0, 270, 6], ['●', 10, 70, 0, 0, .1],
+    ['○', 7, 35, -110, 0, 1.8], ['★', 7, 75, 70, 360, .5], ['✿', 6, 55, 0, 240, 1.4], ['⬢', 8, 30, 0, -180, 2.2],
+  ];
+  const estallar = (x, y, color, [signo, cuantos, radio, caida, giro, escala]) => {
+    for (let k = 0; k < cuantos; k++) {
+      const chispa = document.body.appendChild(document.createElement('span'));
+      const angulo = (k / cuantos) * Math.PI * 2;
+      chispa.className = 'chispa';
+      chispa.textContent = signo;
+      chispa.style.cssText = `left:${x}px;top:${y}px;color:${color}`;
+      chispa.animate(
+        { opacity: [1, 0], transform: ['none', `translate(${Math.cos(angulo) * radio}px, ${Math.sin(angulo) * radio + caida}px) rotate(${giro}deg) scale(${escala})`] },
+        { duration: 750, easing: 'cubic-bezier(.2, .7, .3, 1)' },
+      ).onfinish = () => chispa.remove();
+    }
+  };
+  // una sola lista alimenta los doce menús
+  // el barco toma el color de su ventana: hielo, rosa, coral, lima, naranja, amarillo, azul, cobre, turquesa, oro, malva, esmeralda
+  const TINTES = [
+    'hue-rotate(70deg) brightness(1.5)', 'hue-rotate(195deg) brightness(1.3)', 'hue-rotate(235deg) brightness(1.4)', 'hue-rotate(-50deg) brightness(1.5)',
+    'sepia(1) saturate(6) hue-rotate(-15deg)', 'sepia(1) saturate(8) hue-rotate(10deg) brightness(1.3)', 'hue-rotate(105deg) saturate(1.5)', 'sepia(1) saturate(4) hue-rotate(-35deg) brightness(.85)',
+    'hue-rotate(55deg) saturate(1.6)', 'sepia(1) saturate(2.5) brightness(1.2)', 'hue-rotate(170deg) saturate(.7) brightness(1.3)', 'none',
+  ];
+  // una salida distinta al entrar en cada menú
+  const SALIDAS = [
+    [{}, { opacity: 0, filter: 'blur(24px)', transform: 'scale(1.2)' }],
+    [{}, { transform: 'translateY(-105%)' }],
+    [{}, { opacity: 0, transform: 'perspective(800px) rotateY(90deg)' }],
+    [{}, { transform: 'scaleY(.01)', filter: 'brightness(4)', offset: .6 }, { transform: 'scale(0, .01)', opacity: 0 }],
+    [{ clipPath: 'circle(75% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)' }],
+    [{ transformOrigin: 'top left' }, { transformOrigin: 'top left', transform: 'rotate(70deg)', opacity: 0 }],
+    [{}, { transform: 'rotate(1turn) scale(0)' }],
+    [{ clipPath: 'circle(150% at 50% 95%)' }, { clipPath: 'circle(0% at 50% 95%)' }],
+    [{ clipPath: 'polygon(50% -50%, 150% 0%, 150% 100%, 50% 150%, -50% 100%, -50% 0%)' }, { clipPath: 'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%)' }],
+    [{}, { transform: 'translate(90%, -70%) rotate(35deg)', opacity: 0 }],
+    [{}, { transform: 'translateX(105%) skewX(-12deg)' }],
+    [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(50% 0 50% 0)' }],
+  ];
+  const crear = (padre, etiqueta, datos) => padre.appendChild(Object.assign(document.createElement(etiqueta), datos));
+  const ponerAcceso = (seccion, m, color) => {
+    const forma = crear(seccion, 'form', { className: 'acceso', noValidate: true, autocomplete: 'off' });
+    crear(forma, 'strong', { textContent: 'Iniciar sesión' });
+    const campos = [
+      crear(forma, 'input', { placeholder: 'Usuario', ariaLabel: 'Usuario' }),
+      crear(forma, 'input', { placeholder: 'Contraseña', ariaLabel: 'Contraseña', className: 'clave' }),
+    ];
+    crear(forma, 'input', { type: 'submit', value: 'Entrar' });
+    const aviso = crear(forma, 'small', { textContent: 'Demostración: escribe cualquier cosa, no se guarda.' });
+    crear(seccion, 'input', { type: 'button', value: 'Salir', className: 'salir', onclick: () => { forma.reset(); forma.hidden = false; } });
+    campos.forEach((campo) => {
+      campo.oninput = () => {
+        const r = campo.getBoundingClientRect();
+        if (!quieto) estallar(r.right - 24 + scrollX, r.top + r.height / 2 + scrollY, color, [EFECTOS[m][0], 3, 20, -26, 90, .5]);
+      };
+    });
+    forma.onsubmit = (e) => {
+      e.preventDefault();
+      const vacio = campos.find((campo) => !campo.value);
+      if (vacio) {
+        vacio.focus();
+        aviso.textContent = `Falta: ${vacio.placeholder.toLowerCase()}.`;
+        vacio.animate({ translate: ['0', '-10px', '10px', '-6px', '0'] }, 350);
+        return;
+      }
+      const salida = forma.animate(SALIDAS[m], { duration: quieto ? 0 : 750, easing: 'cubic-bezier(.6, 0, .3, 1)', fill: 'forwards' });
+      salida.onfinish = () => { forma.hidden = true; salida.cancel(); };
+    };
+  };
+  document.querySelectorAll('section').forEach((seccion, m) => {
+    const [trazo, tinta, punta] = PUNTEROS[m];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><path d="${trazo}" fill="${tinta}" stroke="#111" stroke-width="1.5"/></svg>`;
+    seccion.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${punta} ${punta}, pointer`;
+    const nav = seccion.querySelector('nav');
+    const panel = seccion.querySelector('.panel');
+    const marca = seccion.matches('.dock, .lado, .linea, .neon') ? nav.querySelector('i') ?? nav.appendChild(document.createElement('i')) : null;
+    let elegido;
+    const marcar = (b) => {
+      if (!marca) return;
+      marca.style.width = `${b.offsetWidth}px`;
+      if (!seccion.matches('.linea')) marca.style.height = `${b.offsetHeight}px`;
+      marca.style.translate = `${b.offsetLeft}px ${seccion.matches('.linea') ? 0 : b.offsetTop}px`;
+    };
+    const botones = TEMAS.map(([icono, nombre, detalle], n) => {
+      const boton = nav.appendChild(document.createElement('button'));
+      boton.style.setProperty('--n', n);
+      boton.appendChild(document.createElement('span')).textContent = icono;
+      boton.appendChild(document.createElement('em')).textContent = nombre;
+      boton.onpointerenter = () => marcar(boton);
+      boton.onclick = (e) => {
+        elegido = boton;
+        botones.forEach((b) => b.toggleAttribute('aria-current', b === boton));
+        marcar(boton);
+        seccion.style.setProperty('--s', n);
+        const titulo = document.createElement('b');
+        titulo.textContent = nombre;
+        panel.replaceChildren(titulo, detalle);
+        panel.getAnimations().forEach((a) => { a.cancel(); a.play(); });
+        if (!e.detail) return;
+        if (seccion.matches('.mosaico')) {
+          seccion.style.setProperty('--x0', `${boton.offsetLeft + boton.offsetWidth / 2}px`);
+          seccion.style.setProperty('--y0', `${boton.offsetTop + boton.offsetHeight / 2}px`);
+          seccion.classList.add('abierto');
+        }
+        if (!quieto) estallar(e.pageX, e.pageY, seccion.matches('.cuaderno, .relieve') ? '#c2410c' : tinta, EFECTOS[m]);
+      };
+      return boton;
+    });
+    botones[0].click();
+    ponerAcceso(seccion, m, seccion.matches('.cuaderno, .relieve') ? '#c2410c' : tinta);
+    const marcaPropia = crear(seccion, 'div', { className: 'marca' });
+    crear(marcaPropia, 'img', { src: '../assets/barco.png', alt: '' }).style.filter = TINTES[m];
+    marcaPropia.append('viking');
+    crear(marcaPropia, 'b', { textContent: 'LAN' });
+    if (seccion.matches('.abanico')) seccion.querySelector('.abrir').onclick = () => seccion.classList.toggle('cerrado');
+    if (seccion.matches('.mosaico')) panel.onclick = () => seccion.classList.remove('abierto');
+
+    const regla = seccion.appendChild(document.createElement('div'));
+    regla.className = 'regla';
+    for (const [color, peso, texto] of REGLA) {
+      const tramo = regla.appendChild(document.createElement('u'));
+      tramo.style.cssText = `flex:${peso};background:${color};color:${peso === 3 ? '#fff' : peso === 1 ? '#111' : 'var(--titulo, #fff)'}`;
+      tramo.textContent = texto;
+    }
+
+    // lupa: cada botón crece según lo cerca que esté el ratón
+    if (seccion.matches('.dock') && !quieto) {
+      nav.onpointermove = (e) => botones.forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const cerca = Math.max(0, 1 - Math.abs(e.clientX - r.x - r.width / 2) / 120);
+        b.style.transform = `scale(${1 + cerca * 0.5}) translateY(${-cerca * 8}px)`;
+      });
+    }
+    nav.onpointerleave = () => {
+      botones.forEach((b) => { b.style.transform = ''; });
+      marcar(elegido);
+    };
+  });
+  // enlace directo del catálogo: menus.html#3
+  const pedido = document.querySelectorAll('section')[location.hash.slice(1) - 1];
+  if (pedido) {
+    pedido.style.outline = '4px solid #fff';
+    pedido.scrollIntoView({ block: 'center' });
+  }
+</script>
+</body>
+</html>

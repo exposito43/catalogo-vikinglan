@@ -1,0 +1,40 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* riel.html · riel.js · marco.css · color 60·30·10: ciruela, burdeos, rosa palo (diseño 11 del muestrario) */
+:root{--c60:#2c0b1c;--c30:#5e2135;--c10:#edaabc}
+body{background:linear-gradient(160deg,var(--c60),#3d1226) fixed;color:#f6dde5;overflow-x:hidden}
+.burbujas{position:fixed;inset:0 0 -7.5rem;z-index:-1;pointer-events:none;background:radial-gradient(circle,#edaabc40 .55rem,transparent .7rem) 0 0/5.6rem 7.5rem,radial-gradient(circle,#edaabc26 .25rem,transparent .4rem) 2.8rem 3.75rem/5.6rem 7.5rem;animation:burbujas 6s linear infinite}
+@keyframes burbujas{to{transform:translateY(-7.5rem)}}
+.cab{padding:1rem clamp(1.5rem,6vw,9rem)}
+.marca{color:#fff}.marca b{color:var(--c10)}
+/* riel: cada botón crece y muestra su nombre al pasar */
+.riel{position:fixed;right:0;top:5rem;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}
+.riel>*{width:3.2rem;height:3.2rem;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap;border-radius:1rem 0 0 1rem;background:var(--c30);transition:width .4s var(--el),background-color .3s,box-shadow .3s}
+.riel>*>span{font-size:1.3rem}
+.riel em{display:none;font-style:normal;font-size:.95rem}
+.riel>:hover{width:9.8rem;justify-content:flex-start;padding-right:1rem;box-shadow:inset 0 0 0 2px var(--c10)}
+.riel>:hover em{display:inline;animation:deslizar .35s}
+.riel>[aria-current]{background:var(--c10);color:var(--c60)}
+@keyframes deslizar{from{opacity:0;transform:translateX(3.5rem)}}
+main{padding-right:clamp(5rem,8vw,11rem)}
+.vista{width:100%}
+.inicio{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem 3rem}
+.eyebrow{color:var(--c10);letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;font-weight:600}
+h1,h2{font:400 clamp(2.4rem,4.4vw,6rem)/1.04 Georgia,serif;letter-spacing:-.02em;color:#fff;margin:.8rem 0 1rem}
+h2{margin-top:0}
+.sub{max-width:34rem;font-size:1.25rem;opacity:.85}
+.bt{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.bt button{padding:.85rem 2.1rem;border-radius:999px;font-weight:700;transition:translate .35s var(--el),scale .35s var(--el),background-color .3s,color .3s}
+.bt button:hover{translate:0 -.25rem;scale:1.05}.bt button:active{scale:.95}
+.b1{background:var(--c10);color:var(--c60)}.b1:hover{background:#fff}
+.b2{border:2px solid var(--c10);color:var(--c10)}.b2:hover{background:var(--c10);color:var(--c60)}
+.flota{justify-self:center;width:min(100%,24rem);animation:flotar 5s ease-in-out infinite alternate}
+.flota img{width:100%;filter:hue-rotate(170deg) saturate(.7) brightness(1.3) drop-shadow(0 1.2rem 1.6rem #0008)}
+@keyframes flotar{from{transform:translateY(-.8rem) rotate(-2deg)}to{transform:translateY(.8rem) rotate(2deg)}}
+.cifras,.cursos{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.cursos{grid-template-columns:repeat(2,1fr)}
+.cifras li,.cursos li{display:flex;flex-direction:column;gap:.2rem;padding:1.6rem;border-radius:1.4rem;background:var(--c30);border-left:.3rem solid var(--c10);transition:translate .4s var(--el),border-left-width .3s}
+.cifras li:hover,.cursos li:hover{translate:0 -.4rem;border-left-width:1.1rem}
+.cifras b{font:400 clamp(2.4rem,3.6vw,4.6rem)/1 Georgia,serif;color:var(--c10)}
+.cifras span{opacity:.8}.cursos li{font-size:1.3rem}
+footer{background:#1d0613;color:#d9b9c4}footer .marca{color:#fff}
+@media (max-width:900px){.inicio,.cifras,.cursos{grid-template-columns:1fr}}

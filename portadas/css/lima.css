@@ -1,0 +1,43 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* lima.html · lima.js · marco.css · color 60·30·10: negro verdoso, verde oliva, lima neón (diseño 4 del muestrario) */
+:root{--c60:#0b1202;--c30:#213504;--c10:#d5fc53;--tx:#a9b894}
+body{background:linear-gradient(160deg,var(--c60),#142006) fixed;color:#e4edcf;overflow-x:hidden}
+.cab{position:relative;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.5rem,6vw,9rem)}
+.marca{color:#fff}.marca b{color:var(--c10)}
+nav{position:relative;display:flex;gap:.3rem;border-radius:1.1rem}
+nav>*{position:relative;z-index:1;padding:.7rem 1.2rem;border-radius:1rem;color:var(--tx);transition:translate .3s var(--el),color .25s,text-shadow .25s}
+nav>:hover,nav>[aria-current]{color:var(--c10);text-shadow:0 0 .75rem var(--c10);translate:0 -.25rem}
+nav i{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border:2px solid var(--c10);border-radius:1rem;box-shadow:0 0 1.1rem #9fe228,inset 0 0 .9rem #9fe22866;transition:translate .5s var(--el),width .3s,height .3s}
+.vista{width:100%}
+.inicio{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem 3rem}
+.eyebrow{color:var(--c10);letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;font-weight:600}
+h1,h2{font:700 clamp(2.4rem,4.4vw,6rem)/1.02 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.02em;color:#fff;margin:.8rem 0 1rem}
+h2{margin-top:0}
+h1 em{font-style:normal;color:var(--c10);text-shadow:0 0 1.5rem #9fe228}
+.sub{max-width:34rem;font-size:1.25rem;color:var(--tx)}
+.bt{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.bt button{padding:.85rem 2.1rem;border-radius:999px;font-weight:700;transition:translate .35s var(--el),scale .35s var(--el),box-shadow .3s,background-color .3s}
+.bt button:hover{translate:0 -.25rem;scale:1.05}.bt button:active{scale:.95}
+.b1{background:var(--c10);color:var(--c60)}.b1:hover{box-shadow:0 0 1.6rem #9fe228}
+.b2{border:2px solid var(--c10);color:var(--c10)}.b2:hover{box-shadow:0 0 1.4rem #9fe22899,inset 0 0 1rem #9fe22855}
+/* radar: anillo neón que gira con el barco al centro */
+.radar{position:relative;justify-self:center;width:min(100%,26rem);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+.radar::before{content:"";position:absolute;z-index:-2;inset:-60%;background:conic-gradient(transparent 0 70%,var(--c10),transparent 80%);animation:girar 4s linear infinite}
+.radar::after{content:"";position:absolute;z-index:-1;inset:3px;border-radius:50%;background:radial-gradient(circle,#213504,var(--c60) 70%)}
+.radar img{width:60%;filter:hue-rotate(-50deg) brightness(1.5) drop-shadow(0 0 1rem #9fe228)}
+@keyframes girar{to{transform:rotate(1turn)}}
+/* tarjetas con borde neón giratorio */
+.cifras,.cursos{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.cursos{grid-template-columns:repeat(2,1fr)}
+.neo{position:relative;isolation:isolate;overflow:hidden;border-radius:1.5rem;padding:1.6rem;display:flex;flex-direction:column;gap:.2rem;transition:translate .4s var(--el)}
+.neo:hover{translate:0 -.4rem}
+.neo::before{content:"";position:absolute;z-index:-2;inset:-60%;background:conic-gradient(transparent 0 70%,var(--c10),transparent 80%);animation:girar 4s linear infinite}
+.neo::after{content:"";position:absolute;z-index:-1;inset:3px;border-radius:1.35rem;background:linear-gradient(160deg,#142006,var(--c60))}
+.neo b{font:700 clamp(2.4rem,3.6vw,4.6rem)/1 Bahnschrift,"Segoe UI",sans-serif;color:var(--c10);text-shadow:0 0 1.2rem #9fe22899}
+.neo span{color:var(--tx)}
+.cursos .neo{font-size:1.3rem;color:#fff}
+footer{background:#070c01;color:var(--tx);border-top:1px solid var(--c30)}
+footer .marca{color:#fff}
+footer>button{padding:.3rem 1rem;border:1px solid var(--c10);border-radius:999px;color:var(--c10);transition:box-shadow .3s}
+footer>button:hover{box-shadow:0 0 1rem #9fe228}
+@media (max-width:900px){.inicio{grid-template-columns:1fr}.cifras{grid-template-columns:1fr}.cursos{grid-template-columns:1fr}}

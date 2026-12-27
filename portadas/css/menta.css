@@ -1,0 +1,38 @@
+/* COPYRIGHT (C) 2026 - VIKINGLAN | Autor: Yulieser Expósito Herrera | Teléfono: 663 676 331 | Email: yeh.es43@proton.me */
+/* menta.html · menta.js · marco.css · color 60·30·10: menta grisácea, verde pizarra, naranja (diseño 5 del muestrario) */
+:root{--c60:#dfe6e2;--c30:#24352f;--c10:#ff8a3d;--ac:#a8480a;--sombra:#b9c4be;--s1:.3rem .3rem .7rem var(--sombra),-.3rem -.3rem .7rem #fff;--s2:.55rem .55rem 1rem var(--sombra),-.45rem -.45rem .9rem #fff;--s3:inset .25rem .25rem .5rem var(--sombra),inset -.25rem -.25rem .5rem #fff}
+body{background:var(--c60);color:var(--c30)}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.5rem,6vw,9rem)}
+.marca{color:var(--c30)}.marca b{color:var(--ac)}
+nav{display:flex;gap:.9rem}
+nav>*{padding:.7rem 1.3rem;border-radius:1rem;background:var(--c60);box-shadow:var(--s1);transition:translate .3s var(--el),box-shadow .3s,color .3s}
+nav>:hover{translate:0 -.25rem;box-shadow:var(--s2)}
+nav>[aria-current],nav>:active{box-shadow:var(--s3);color:var(--ac);translate:0 0}
+.vista{width:100%}
+.inicio{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:2rem 3rem}
+.eyebrow{color:var(--ac);letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;font-weight:700}
+h1,h2{font:400 clamp(2.4rem,4.4vw,6rem)/1.05 Georgia,serif;letter-spacing:-.02em;margin:.8rem 0 1rem}
+h2{margin-top:0}
+.sub{max-width:34rem;font-size:1.25rem;opacity:.8}
+.bt{margin-top:2rem;display:flex;gap:1.1rem;flex-wrap:wrap}
+.bt button{padding:.9rem 2.2rem;border-radius:1.1rem;font-weight:700;background:var(--c60);box-shadow:var(--s1);transition:translate .35s var(--el),box-shadow .3s,scale .3s}
+.bt button:hover{translate:0 -.3rem;box-shadow:var(--s2)}.bt button:active{box-shadow:var(--s3);scale:.97}
+.b1{background:var(--c10)!important;color:var(--c30)}
+/* relieve: toda pieza sale de la superficie */
+.relieve{background:var(--c60);border-radius:1.6rem;box-shadow:var(--s2);transition:translate .4s var(--el),box-shadow .3s}
+.relieve:hover{translate:0 -.35rem}
+.anillo{justify-self:center;width:min(100%,24rem);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative}
+.anillo svg{position:absolute;inset:12%;width:76%}
+.anillo p{text-align:center;font-size:1.4rem;position:relative}
+.anillo b{font:400 3.6rem Georgia,serif;color:var(--ac)}.anillo span{display:block;font-size:1rem;opacity:.7}
+.arco{transform-box:fill-box;transform-origin:center;animation:giro 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes giro{from{opacity:0;transform:rotate(-140deg)}}
+.cifras,.cursos{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:1.5rem}
+.cursos{grid-template-columns:repeat(2,1fr)}
+.cifras li,.cursos li{padding:1.7rem;display:flex;flex-direction:column;gap:.2rem}
+.cifras b{font:400 clamp(2.4rem,3.6vw,4.6rem)/1 Georgia,serif;color:var(--c30)}
+.cifras span{opacity:.7}.cursos li{font-size:1.3rem}
+footer{color:var(--c30)}footer .marca{color:var(--c30)}
+footer>button{padding:.3rem 1.1rem;border-radius:999px;box-shadow:var(--s1);transition:box-shadow .3s}
+footer>button:hover{box-shadow:var(--s3)}
+@media (max-width:900px){.inicio,.cifras,.cursos{grid-template-columns:1fr}}
