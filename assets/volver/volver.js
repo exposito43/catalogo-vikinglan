@@ -13,10 +13,13 @@
   css.href = new URL("assets/volver/volver.css", raiz).href;
   document.head.append(css);
   document.body.append(a);
-  let t;
-  addEventListener("scroll", () => {
-    a.classList.add("oculto");
+  let t, y = scrollY;
+  const mostrar = () => {
+    a.classList.remove("oculto");
     clearTimeout(t);
-    t = setTimeout(() => a.classList.remove("oculto"), 700);
-  }, { passive: true });
+    t = setTimeout(() => a.classList.add("oculto"), 2500);
+  };
+  addEventListener("scroll", () => { if (scrollY < y) mostrar(); else a.classList.add("oculto"); y = scrollY; }, { passive: true });
+  addEventListener("pointerdown", (e) => { if (!a.contains(e.target)) mostrar(); }, { passive: true });
+  mostrar();
 })();
