@@ -52,7 +52,7 @@ header{container-type:inline-size}.datos .ic{display:none}
 section h2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;margin:2.6rem 0 1.2rem;padding-top:1rem;border-top:2px solid var(--tinta);font-size:2rem}
 h2 small,.tarj small{color:var(--suave);font-family:"Segoe UI",Arial,sans-serif;font-size:.85rem}
 .tarj h3{font-size:1.3rem;font-family:Georgia,serif;font-weight:400}.tarj small{display:block;margin-bottom:.4rem}
-.tarj.mini img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.tarj.mini img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .rej:has(.mini){grid-template-columns:repeat(auto-fill,minmax(13rem,1fr))}
 .doc{padding-bottom:3rem}table{width:100%;border-collapse:collapse;background:#fff;border-radius:.8rem;overflow:hidden;box-shadow:0 .3rem 1rem #14161a1a;font-size:.95rem}
 th,td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid #14161a14}th{background:var(--tinta);color:#fff;font-weight:600}td a{color:var(--acento);text-decoration:underline}
